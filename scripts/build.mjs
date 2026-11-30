@@ -19,7 +19,7 @@ const releaseVerification = `${repo}/blob/${releaseVersion}/docs/release-verific
 const hasMacPackages = release.assets.some(asset => asset.name.endsWith('.pkg'));
 const macTrust = `Starting with <a href="${repo}/releases/tag/v0.4.0">v0.4.0</a>, macOS executables are Developer ID signed and Apple-notarized.${hasMacPackages ? ' The macOS installer packages in this release are also signed, notarized, and stapled.' : ''} See <a href="${releaseVerification}#macos-signature-and-notarization">how Gatekeeper verifies the signature and notarization</a>.`;
 const releaseInfo = `<p><a href="/download/">Download garage ${releaseVersion}</a> for macOS, Linux, or Windows on amd64 and arm64. Prebuilt executables do not require Go.</p>
-  <p>Verify the signed checksum manifest and your archive's checksum before running it; GitHub artifact attestations are also available. Follow <a href="${releaseVerification}">release verification and terminal extraction instructions ↗</a>.</p>
+  <p>Verify the signed checksum manifest and your archive or package checksum before running or installing it; GitHub artifact attestations are also available. Follow <a href="${releaseVerification}">release verification and installation instructions ↗</a>.</p>
   <p class="callout">${macTrust}</p>`;
 const text = p => readFileSync(resolve(source, p), 'utf8');
 const goVersion = text('go.mod').match(/^go (\S+)$/m)?.[1];
@@ -69,7 +69,9 @@ function footer(depth='') { return `<footer><img src="${depth}assets/logo.png" a
 function layout({ title, description, current='', depth='', body }) { return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${depth}assets/workshop.png"><title>${esc(title)} · Builder Garage</title><link rel="preload" href="${depth}assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${depth}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${depth}assets/fonts/fonts.css"><link rel="stylesheet" href="${depth}site.css"></head><body>${nav(current,depth)}<main id="main">${body}</main>${footer(depth)}<script src="${depth}site.js"></script></body></html>`; }
 const code = (value, title='') => `<div class="code">${title?`<b>${esc(title)}</b>`:''}<button class="copy" aria-label="Copy commands">Copy</button><pre>${esc(value)}</pre><span class="copy-live" aria-live="polite"></span></div>`;
 const npmCommand = 'npm install -g @buildergarage/garage';
-const npmInstall = `<p>On macOS or Linux with Node.js 20 or later, install the <a href="https://www.npmjs.com/package/@buildergarage/garage">official npm package</a>:</p>${code(npmCommand)}<p>Run <code>garage version</code> to confirm it’s installed.</p>`;
+const npmInstall = `<p>On macOS or Linux with Node.js 20 or later, install the <a href="https://www.npmjs.com/package/@buildergarage/garage">official npm package</a>:</p>${code(npmCommand)}<p>Run <code>garage version</code> to confirm it’s installed. Use the full scoped name; the unscoped npm package <code>garage</code> is unrelated.</p>`;
+const brewCommand = 'brew tap bdonaldharris/tap\nbrew trust --tap bdonaldharris/tap\nbrew install --cask bdonaldharris/tap/garage\ngarage version';
+const brewInstall = `<h3>Install with Homebrew</h3><p>On macOS and Linux, use the Builder Garage tap. Use the full cask name: the unrelated Homebrew core formula named <code>garage</code> installs a different product.</p>${code(brewCommand)}<p>Review the <a href="${releaseVerification}#homebrew-macos-and-linux">Homebrew instructions</a> and use one installation method at a time.</p>`;
 const pageHead = (title,lead,aside='') => `<section class="page-head"><div><h1>${title}</h1><p>${lead}</p></div>${aside}</section>`;
 function write(path, html) { const file = resolve(out, path, 'index.html'); mkdirSync(dirname(file), {recursive:true}); writeFileSync(file, openExternalLinks(html)); }
 const resourceIcons = {
@@ -177,7 +179,7 @@ function artifactDetail(a, depth = '') {
       <section id="cli-panel" role="tabpanel" hidden>
         <p>From a project with valid configuration and declared skill targets, install and verify the complete embedded canonical skill set, together with the manuals the project adopts:</p>
         ${code('garage config validate\ngarage skills install\ngarage skills verify')}
-        <p>The CLI supports user-scope targets for Claude Code, Codex, Copilot CLI, and Cursor, not individual-skill or project-scope installs. Cursor uses <code>~/.cursor/skills</code> and has no path override. Harness path behavior was confirmed on macOS; Linux and Windows harness behavior remains unconfirmed. Existing unmanaged or modified copies require explicit replacement consent and a backup. See <a href="${depth}learn/skill-installation/">skill installation</a>.</p>
+        <p>The CLI supports user-scope targets for Claude Code, Codex, Copilot CLI, and Cursor, not individual-skill or project-scope installs. Cursor uses <code>~/.cursor/skills</code> and has no path override. Harness path behavior was confirmed on macOS; Linux and Windows harness behavior remains unconfirmed. Existing unmanaged or modified copies require explicit replacement consent and a backup. A detected collision must be resolved separately; the installer does not override it. See <a href="${depth}learn/skill-installation/">skill installation</a>.</p>
       </section>
     </div>`;
   } else if (isManual) {
@@ -243,11 +245,12 @@ write('download', layout({
         <p>${macTrust}</p>
         ${hasMacPackages ? '<p>The signed installer places <code>garage</code> in <code>/usr/local/bin</code> and its versioned files in <code>/usr/local/lib/buildergarage</code>. Use the installer’s uninstall helper before switching to another installation method.</p>' : ''}
         ${npmInstall}
+        ${brewInstall}
       </section>
       <section class="download-platform" data-platform="linux"><h2>Linux</h2>
         <div class="download-links">${downloadLink(`garage_${releaseNumber}_linux_amd64.tar.gz`, 'Linux · x64 (.tar.gz)')}${downloadLink(`garage_${releaseNumber}_linux_arm64.tar.gz`, 'Linux · ARM64 (.tar.gz)')}${downloadLink(`garage_${releaseNumber}_linux_amd64.deb`, 'Linux · x64 (.deb)')}${downloadLink(`garage_${releaseNumber}_linux_arm64.deb`, 'Linux · ARM64 (.deb)')}${downloadLink(`garage-${releaseNumber}-1.x86_64.rpm`, 'Linux · x64 (.rpm)')}${downloadLink(`garage-${releaseNumber}-1.aarch64.rpm`, 'Linux · ARM64 (.rpm)')}</div>
         ${npmInstall}
-        <p>Homebrew users can install the Linux cask from <a href="${releaseVerification}#homebrew-linux">Builder Garage’s tap</a>.</p>
+        ${brewInstall}
       </section>
       <h2>Check for updates</h2>
       <p>Run <code>garage update check</code> to compare your installed version with the latest published release. It only checks when you run it and never installs an update.</p>
@@ -272,14 +275,14 @@ write('get-started', layout({
         <article id="framework"><span class="tag">PATH A</span><h2>Use the framework</h2>
           <h3>Install with npm</h3>${npmInstall}
           <h3>Download a prebuilt CLI</h3>${releaseInfo}
-          <p>On macOS and Linux, you can also <a href="../learn/build-from-source/#install-a-release">install a verified release with <code>install.sh</code></a>. macOS also offers signed <code>.pkg</code> installers; Linux offers <code>.deb</code>, <code>.rpm</code>, and a Homebrew cask.</p>
+          <p>On macOS and Linux, you can also <a href="../learn/build-from-source/#install-a-release">install a verified release with <code>install.sh</code></a> or use the <a href="../download/">Homebrew cask</a>. macOS also offers signed <code>.pkg</code> installers; Linux offers <code>.deb</code> and <code>.rpm</code> packages.</p>
           <h3>Or build from source</h3><p>Install the CLI from the verified source revision:</p>${code(sourceInstall, 'macOS and Linux')}
           <p>${esc(installRequirements)} If <code>~/.local/bin</code> is not on PATH, follow the installer's instructions before continuing.</p>
           <p><a href="../learn/build-from-source/#build-by-hand">Windows and manual builds →</a></p>
           <h3>Configure your project</h3>
           <p>Run these from your project's root. In a terminal, <code>garage init</code> guides you through human authorities, policies, manuals, and skill targets, then asks for confirmation.</p>
           ${code('garage init\ngarage config validate\ngarage skills install\ngarage skills verify', 'from your project root')}
-          <p class="callout">Declare at least one supported user-scope skill target before installing. Downloading or building the CLI does not install skills; <code>garage skills install</code> separately installs the complete embedded canonical skill set and adopted manuals. It never invokes an agent or advances a workflow.</p>
+          <p class="callout">Declare at least one supported user-scope skill target before installing. Downloading or building the CLI does not install skills; <code>garage skills install</code> separately installs the complete embedded canonical skill set and adopted manuals. It refuses to install when it detects a collision; resolve collisions before retrying. It never invokes an agent or advances a workflow.</p>
         </article>
         <article id="artifacts"><span class="tag">PATH B</span><h2>Use individual artifacts</h2>
           <p>Download a skill ZIP or manual Markdown file from the Library. Preserve each skill's directory structure and follow your harness's skill-location rules.</p>
@@ -291,7 +294,7 @@ write('get-started', layout({
       </div>
       <h2 id="what-exists-today">What exists today</h2>
       <div class="comparison">
-        <p><b>Available:</b> <a href="../download/">prebuilt CLI archives for macOS, Linux, and Windows</a> on amd64 and arm64, plus signed macOS <code>.pkg</code> installers; npm and source installs; ${skills.length} reusable engineering skills; ${manuals.length} technology manuals (${[...new Set(manuals.map(a => a.role))].map(esc).join(', ')}); the operating model, review contract, governance, and contribution guides.</p>
+        <p><b>Available:</b> <a href="../download/">prebuilt CLI archives for macOS, Linux, and Windows</a> on amd64 and arm64, plus signed macOS <code>.pkg</code> installers and Linux packages; npm, Homebrew, and source installs; ${skills.length} reusable engineering skills; ${manuals.length} technology manuals (${[...new Set(manuals.map(a => a.role))].map(esc).join(', ')}); the operating model, review contract, governance, and contribution guides.</p>
         <p><b>The CLI:</b> manages project configuration; records and reads private local workflow history; installs and verifies canonical skills and adopted manuals; reads issue and pull-request workflow status through authenticated <code>gh</code>; serves a read-only local dashboard when <code>garage web</code> is explicitly run; and reports its version. <code>garage update check</code> checks for newer releases on demand without installing them.</p>
         <p><b>Not implemented:</b> workflow execution or agent orchestration, agent configuration, AI-provider connections, plugin loading, remote services, libraries, adapters, or SDKs.</p>
       </div>
@@ -318,12 +321,12 @@ write('how-it-works', layout({
       <p>Required checks, deployment-requirement visibility, configured release conditions, human change acceptance, and product-intent acceptance still govern merge. Where practical, user-facing changes are inspected by the human product-intent acceptor.</p>
       <p><a href="../learn/gate-map/">See the complete gate map →</a></p>
       <h2>Current CLI capabilities</h2><p>${esc(cli.description)}</p>
-      <p>Local workflow history is a private annotation, not review evidence. GitHub issue and PR records are authoritative. <code>garage status</code> makes one read through authenticated <code>gh</code> and may make a follow-up read for governing issues, including for pull requests off the default branch. It never polls, assigns agents, or advances work.</p>
+      <p>Local workflow history is a private annotation, not review evidence. GitHub issue and PR records are authoritative. <code>garage status</code> reads through authenticated <code>gh</code> and may make a follow-up read for related issues or pull requests. In the Builder Garage repository, it also checks the <a href="${repo}/issues/192">narrowly scoped stack registry</a>; this exception does not apply to other repositories. It never polls, assigns agents, or advances work.</p>
       <h2>A local, read-only dashboard</h2>
-      <p>Run <code>garage web</code> when you want a browser view of one configured project. It binds to IPv4 loopback, displays project configuration, skill verification, recorded activity, and workflow status, and requires the separate access code it prints. It is read-only, writes no project data, does not advance workflow, and is not a background service. <code>garage web --open</code> opens the dashboard with a one-time bootstrap.</p>
+      <p>Run <code>garage web</code> from a configured project's root for a browser view of that project. It binds to IPv4 loopback and displays project configuration, skill verification, recorded activity, and workflow status. Paste the separately printed access code into the page, or use <code>garage web --open</code> for a one-time bootstrap in the browser. It is read-only, writes no project data, does not advance workflow, and is not a background service.</p>
       <figure class="web-dashboard-figure">
         <img src="../assets/garage-web-dashboard.png" alt="Builder Garage local read-only dashboard showing project configuration, skill status, workflow status, and recorded activity. The local directory path is blurred." loading="lazy">
-        <figcaption>The dashboard presents recorded project information locally; GitHub records remain authoritative.</figcaption>
+        <figcaption>Illustrative dashboard: the path is blurred and the Cursor status has been edited. GitHub records remain authoritative.</figcaption>
       </figure>
     </section>`
 }));
@@ -343,7 +346,10 @@ for (const [guideSlug, guideTitle, guidePath] of guideFiles) {
       .replace(/^- \*\*The Windows executables are not yet platform-signed\*\*.*$/m, `- macOS executables are Developer ID signed and notarized starting with [v0.4.0](${repo}/releases/tag/v0.4.0).`)
       .replace(/^- \*\*Windows:\*\* a PowerShell installer follows platform signing.*$/m, '- **Windows:** download and verify a release as [Verifying a release](docs/release-verification.md#windows-powershell) shows.')
       .replace(/^- Windows executables are not yet Authenticode-signed.*\r?\n/m, '')
-      .replace(/ macOS `\.pkg` and Windows `\.msi` installers,.*They wait for platform signing\./, '');
+      .replace(/ macOS `\.pkg` and Windows `\.msi` installers,.*They wait for platform signing\./, '')
+      .replace('From `v0.5.0`, macOS releases also carry', 'From `v0.5.1`, macOS releases also carry')
+      .replace('macOS `.pkg` packages from `v0.5.0`', 'macOS `.pkg` packages from `v0.5.1`')
+      .replace('and shows read-only workflow status only. It does not implement Workbench', 'shows read-only workflow status, starts a read-only local dashboard on demand, and checks for updates when asked. It does not implement Workbench');
   }
   if (guidePath === 'docs/skill-installation.md') {
     markdown = markdown.replace(

@@ -83,6 +83,7 @@ assert.doesNotMatch(library, /class="(?:artifact|detail-panel|detail-placeholder
 const gettingStarted = readFileSync(resolve(dist, 'get-started/index.html'), 'utf8');
 assert.ok(!gettingStarted.includes('Verified against'));
 assert.ok(gettingStarted.includes('~/.cursor/skills') && gettingStarted.includes('Cursor uses its default path'), 'Getting Started documents the Cursor target and path behavior');
+assert.ok(gettingStarted.includes('refuses to install when it detects a collision'), 'Getting Started explains the collision blocker');
 const learn = readFileSync(resolve(dist, 'learn/index.html'), 'utf8');
 assert.ok(!learn.includes('<small>'), 'Guide listings omit repository paths and redundant labels');
 for (const guide of catalog.guides) {
@@ -102,6 +103,7 @@ assert.ok(gettingStarted.includes(`git checkout ${sha}`) && cliDetail.includes(`
 const howItWorks = readFileSync(resolve(dist, 'how-it-works/index.html'), 'utf8');
 assert.ok(howItWorks.includes('garage web') && howItWorks.includes('IPv4 loopback') && howItWorks.includes('one-time bootstrap'), 'Dashboard documentation describes its start and access boundaries');
 assert.ok(howItWorks.includes('assets/garage-web-dashboard.png') && howItWorks.includes('directory path is blurred'), 'Dashboard page includes the redacted visual with descriptive alt text');
+assert.ok(howItWorks.includes('Cursor status has been edited'), 'Dashboard caption discloses the illustrative status edit');
 const skillGuide = readFileSync(resolve(dist, 'learn/skill-installation/index.html'), 'utf8');
 assert.ok(skillGuide.includes('Claude Code, Codex, Copilot CLI, and Cursor') && !skillGuide.includes('three confirmed'), 'Skill guide lists the four managed targets');
 const release = loadRelease();
@@ -111,6 +113,9 @@ for (const page of ['download/index.html', 'learn/build-from-source/index.html']
   assert.ok(html.includes(`href="${releaseUrl}"`), `Published binaries are discoverable: ${page}`);
   assert.ok(!/no release is published yet|none is published yet|first published release will be|not a published binary release|published binary releases and installation packages do not|release automation are not available yet/i.test(html), `Release availability is current: ${page}`);
 }
+const sourceGuide = readFileSync(resolve(dist, 'learn/build-from-source/index.html'), 'utf8');
+assert.ok(!sourceGuide.includes('shows read-only workflow status only'), 'Source guide does not omit the dashboard and update check from current capabilities');
+assert.doesNotMatch(sourceGuide, /From <code>v0\.5\.0<\/code>, macOS releases also carry|macOS <code>\.pkg<\/code> packages from <code>v0\.5\.0<\/code>/, 'Source guide does not claim macOS packages were published in v0.5.0');
 for (const html of [gettingStarted, updates, readFileSync(resolve(dist, 'library/cli/garage/index.html'), 'utf8'), readFileSync(resolve(dist, 'download/index.html'), 'utf8')]) {
   assert.ok(html.includes('Gatekeeper'), 'Binary guidance discloses macOS trust limitations');
   assert.ok(html.includes('docs/release-verification.md'), 'Binary guidance links to verification instructions');
@@ -121,6 +126,10 @@ for (const os of ['windows', 'macos', 'linux']) {
   const platform = download.match(new RegExp(`<section class="download-platform" data-platform="${os}">([\\s\\S]*?)</section>`))?.[1];
   assert.ok(platform, `Download options are grouped for ${os}`);
   assert.equal(platform.includes('npm install -g @buildergarage/garage'), os !== 'windows', `npm install guidance matches supported platforms: ${os}`);
+  assert.equal(platform.includes('brew install --cask bdonaldharris/tap/garage'), os !== 'windows', `Homebrew cask guidance matches supported platforms: ${os}`);
+  if (os !== 'windows') {
+    assert.ok(platform.includes('brew trust --tap bdonaldharris/tap') && platform.includes('#homebrew-macos-and-linux'), `Homebrew guidance uses the documented tap and verification guide: ${os}`);
+  }
 }
 for (const asset of release.assets) assert.ok(download.includes(`href="${asset.url}"`), `Download page links to ${asset.name}`);
 if (release.assets.some(asset => asset.name.endsWith('.pkg'))) {
