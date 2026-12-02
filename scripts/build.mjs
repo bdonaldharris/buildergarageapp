@@ -40,7 +40,7 @@ const manuals = existsSync(resolve(source, 'manuals')) ? readdirSync(resolve(sou
   const path = `manuals/${file}`, [meta] = frontmatter(text(path)); const name = meta.name || basename(file, '.md');
   return { type: 'manuals', name, alias: `manual v${meta.version || '0.1'}`, role: meta.status || 'provisional', summary: meta.description || `${name} engineering manual.`, description: meta.description || `${name} engineering manual.`, path, url: `/library/manuals/${name}/`, sourceUrl: `${repo}/blob/${sha}/${path}`, manual: true };
 }) : [];
-const cli = { type: 'cli', name: 'garage', alias: 'CLI', role: 'foundation', summary: 'A CLI for project configuration, private local workflow history, skill and manual installation, read-only GitHub workflow status and dashboard, and on-demand release checks.', description: 'The CLI initializes, upgrades, validates, shows, and changes project configuration; records and reads private local workflow events; installs and verifies canonical skills and adopted manuals; reads issue and pull-request workflow status through gh; serves a read-only local dashboard on demand; and checks for newer releases only when asked. It does not install updates, execute workflows, configure agents, connect AI providers, load plugins, or provide remote services.', path: 'cmd/garage/main.go', url: '/library/cli/garage/', sourceUrl: `${repo}/blob/${sha}/cmd/garage/main.go` };
+const cli = { type: 'cli', name: 'garage', alias: 'CLI', role: 'foundation', summary: 'A CLI for project configuration, private local workflow history, skill and manual installation, GitHub workflow status, a local project dashboard, and on-demand release checks.', description: 'The CLI initializes, upgrades, validates, shows, and changes project configuration; records and reads private local workflow events; installs and verifies canonical skills and adopted manuals; reads issue and pull-request workflow status through gh; serves a local project dashboard with an explicit configuration editor; and checks for newer releases only when asked. It does not install updates, execute workflows, configure agents, connect AI providers, load plugins, or provide remote services.', path: 'cmd/garage/main.go', url: '/library/cli/garage/', sourceUrl: `${repo}/blob/${sha}/cmd/garage/main.go` };
 const artifacts = [cli, ...skills, ...manuals];
 const artifactLabel = a => ({ skills: 'Skill', manuals: 'Manual', cli: 'CLI' })[a.type];
 const roles = [...new Set(skills.map(a => a.role))];
@@ -49,6 +49,9 @@ const guideFiles = [
   ['configuration', 'Project configuration', 'docs/configuration.md'],
   ['skill-installation', 'Install and verify skills', 'docs/skill-installation.md'],
   ['manuals', 'Adopt technology manuals', 'manuals/README.md'],
+  ['stacked-pull-requests', 'Configure stacked pull requests', 'docs/stacked-pull-requests.md'],
+  ['operating-environments', 'Supported operating environments', 'docs/operating-environments.md'],
+  ['evidence-grounding', 'Ground implementation in evidence', 'docs/evidence-grounding.md'],
   ['principles', 'Engineering principles', 'docs/principles.md'],
   ['project-specs', 'Write project specifications', 'docs/project-specs.md'],
   ['review-evidence', 'Revision-identifiable review evidence', 'docs/review-evidence.md'],
@@ -189,6 +192,7 @@ function artifactDetail(a, depth = '') {
       <p>The CLI delivers <code>builder-garage-manual-${esc(a.name)}</code> as a skill. Installation alone does not make the guidance apply: the project's configuration must adopt it. Manuals are guidance, not workflow requirements or configuration files. See <a href="${depth}learn/manuals/">how manuals are used</a>.</p>`;
   } else {
     instructions = `<h2>Install with npm</h2>${npmInstall}
+      ${brewInstall}
       <h2>Download a prebuilt CLI</h2>${releaseInfo}
       <h2>Or build from source</h2>${code(sourceInstall, 'macOS and Linux')}
       <p>${esc(installRequirements)} Compiled executables do not require Go at run time.</p>
@@ -295,7 +299,7 @@ write('get-started', layout({
       <h2 id="what-exists-today">What exists today</h2>
       <div class="comparison">
         <p><b>Available:</b> <a href="../download/">prebuilt CLI archives for macOS, Linux, and Windows</a> on amd64 and arm64, plus signed macOS <code>.pkg</code> installers and Linux packages; npm, Homebrew, and source installs; ${skills.length} reusable engineering skills; ${manuals.length} technology manuals (${[...new Set(manuals.map(a => a.role))].map(esc).join(', ')}); the operating model, review contract, governance, and contribution guides.</p>
-        <p><b>The CLI:</b> manages project configuration; records and reads private local workflow history; installs and verifies canonical skills and adopted manuals; reads issue and pull-request workflow status through authenticated <code>gh</code>; serves a read-only local dashboard when <code>garage web</code> is explicitly run; and reports its version. <code>garage update check</code> checks for newer releases on demand without installing them.</p>
+        <p><b>The CLI:</b> manages project configuration; records and reads private local workflow history; installs and verifies canonical skills and adopted manuals; reads issue and pull-request workflow status through authenticated <code>gh</code>; serves a local dashboard when <code>garage web</code> is explicitly run, including a confirmed editor for <code>.garage/config.yaml</code>; and reports its version. Configuration changes write only that file and do not commit, push, install skills, or run a workflow. <code>garage update check</code> checks for newer releases on demand without installing them.</p>
         <p><b>Not implemented:</b> workflow execution or agent orchestration, agent configuration, AI-provider connections, plugin loading, remote services, libraries, adapters, or SDKs.</p>
       </div>
     </section>`
@@ -321,12 +325,13 @@ write('how-it-works', layout({
       <p>Required checks, deployment-requirement visibility, configured release conditions, human change acceptance, and product-intent acceptance still govern merge. Where practical, user-facing changes are inspected by the human product-intent acceptor.</p>
       <p><a href="../learn/gate-map/">See the complete gate map →</a></p>
       <h2>Current CLI capabilities</h2><p>${esc(cli.description)}</p>
-      <p>Local workflow history is a private annotation, not review evidence. GitHub issue and PR records are authoritative. <code>garage status</code> reads through authenticated <code>gh</code> and may make a follow-up read for related issues or pull requests. In the Builder Garage repository, it also checks the <a href="${repo}/issues/192">narrowly scoped stack registry</a>; this exception does not apply to other repositories. It never polls, assigns agents, or advances work.</p>
-      <h2>A local, read-only dashboard</h2>
-      <p>Run <code>garage web</code> from a configured project's root for a browser view of that project. It binds to IPv4 loopback and displays project configuration, skill verification, recorded activity, and workflow status. Paste the separately printed access code into the page, or use <code>garage web --open</code> for a one-time bootstrap in the browser. It is read-only, writes no project data, does not advance workflow, and is not a background service.</p>
+      <p>Local workflow history is a private annotation, not review evidence. GitHub issue and PR records are authoritative. <code>garage status</code> reads through authenticated <code>gh</code> and may make a follow-up read for related issues or pull requests. It supports GitHub.com and a GitHub Enterprise Server host declared through <code>GH_HOST</code>; Garage does not independently verify that host. Projects can opt into configured stacked pull requests, but the capability is not verified end to end. Status does not poll, assign agents, or advance work.</p>
+      <p>For sole-maintainer pull requests, status can recognize the structured maintainer-acceptance comment when its account, declared acceptor, and PR author match; it does not establish that the account is the sole maintainer or authorized change acceptor.</p>
+      <h2>A local dashboard with guarded configuration editing</h2>
+      <p>Run <code>garage web</code> from a configured project's root for a browser view of that project. It binds to IPv4 loopback and displays project configuration, skill verification, recorded activity, and workflow status. Paste the separately printed access code into the page, or use <code>garage web --open</code> for a one-time browser bootstrap. Its Configuration view can edit <code>.garage/config.yaml</code>; it validates the changes together, shows one consolidated preview, and saves only after confirmation. It refuses to save if the file changed since the preview. It never commits, pushes, installs skills, or runs a workflow, and is not a background service.</p>
       <figure class="web-dashboard-figure">
-        <img src="../assets/garage-web-dashboard.png" alt="Builder Garage local read-only dashboard showing project configuration, skill status, workflow status, and recorded activity. The local directory path is blurred." loading="lazy">
-        <figcaption>Illustrative dashboard: the path is blurred and the Cursor status has been edited. GitHub records remain authoritative.</figcaption>
+        <img src="../assets/garage-web-dashboard.png" alt="Earlier Builder Garage local dashboard showing project configuration, skill status, workflow status, and recorded activity. The local directory path is blurred." loading="lazy">
+        <figcaption>Earlier dashboard view: the path is blurred and the Cursor status has been edited. The current dashboard also includes a guarded configuration editor. GitHub records remain authoritative.</figcaption>
       </figure>
     </section>`
 }));
@@ -349,7 +354,7 @@ for (const [guideSlug, guideTitle, guidePath] of guideFiles) {
       .replace(/ macOS `\.pkg` and Windows `\.msi` installers,.*They wait for platform signing\./, '')
       .replace('From `v0.5.0`, macOS releases also carry', 'From `v0.5.1`, macOS releases also carry')
       .replace('macOS `.pkg` packages from `v0.5.0`', 'macOS `.pkg` packages from `v0.5.1`')
-      .replace('and shows read-only workflow status only. It does not implement Workbench', 'shows read-only workflow status, starts a read-only local dashboard on demand, and checks for updates when asked. It does not implement Workbench');
+      .replace('and shows read-only workflow status only. It does not implement Workbench', 'shows read-only workflow status, provides a local dashboard with guarded configuration editing, and checks for updates on demand. It does not implement Workbench');
   }
   if (guidePath === 'docs/skill-installation.md') {
     markdown = markdown.replace(

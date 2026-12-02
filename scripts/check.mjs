@@ -101,9 +101,12 @@ for (const [label, html] of [['Home', home], ['Getting Started', gettingStarted]
 }
 assert.ok(gettingStarted.includes(`git checkout ${sha}`) && cliDetail.includes(`git checkout ${sha}`), 'Source build commands retain the exact revision');
 const howItWorks = readFileSync(resolve(dist, 'how-it-works/index.html'), 'utf8');
-assert.ok(howItWorks.includes('garage web') && howItWorks.includes('IPv4 loopback') && howItWorks.includes('one-time bootstrap'), 'Dashboard documentation describes its start and access boundaries');
+assert.ok(howItWorks.includes('garage web') && howItWorks.includes('IPv4 loopback') && howItWorks.includes('one-time browser bootstrap'), 'Dashboard documentation describes its start and access boundaries');
+assert.ok(howItWorks.includes('guarded configuration editing') && howItWorks.includes('consolidated preview') && howItWorks.includes('file changed since the preview'), 'Dashboard documentation describes guarded configuration saves');
+assert.ok(!howItWorks.includes('read-only dashboard') && !howItWorks.includes('writes no project data'), 'Dashboard documentation does not incorrectly claim all views are read-only');
 assert.ok(howItWorks.includes('assets/garage-web-dashboard.png') && howItWorks.includes('directory path is blurred'), 'Dashboard page includes the redacted visual with descriptive alt text');
 assert.ok(howItWorks.includes('Cursor status has been edited'), 'Dashboard caption discloses the illustrative status edit');
+assert.ok(howItWorks.includes('current dashboard also includes a guarded configuration editor'), 'Dashboard caption identifies the screenshot as an earlier view');
 const skillGuide = readFileSync(resolve(dist, 'learn/skill-installation/index.html'), 'utf8');
 assert.ok(skillGuide.includes('Claude Code, Codex, Copilot CLI, and Cursor') && !skillGuide.includes('three confirmed'), 'Skill guide lists the four managed targets');
 const release = loadRelease();
@@ -114,8 +117,17 @@ for (const page of ['download/index.html', 'learn/build-from-source/index.html']
   assert.ok(!/no release is published yet|none is published yet|first published release will be|not a published binary release|published binary releases and installation packages do not|release automation are not available yet/i.test(html), `Release availability is current: ${page}`);
 }
 const sourceGuide = readFileSync(resolve(dist, 'learn/build-from-source/index.html'), 'utf8');
-assert.ok(!sourceGuide.includes('shows read-only workflow status only'), 'Source guide does not omit the dashboard and update check from current capabilities');
+assert.ok(sourceGuide.includes('can also change the project&#39;s settings') && sourceGuide.includes('one consolidated preview'), 'Source guide describes guarded dashboard configuration editing');
+assert.ok(!sourceGuide.includes('shows read-only workflow status only'), 'Source guide does not mischaracterize current CLI capabilities');
 assert.doesNotMatch(sourceGuide, /From <code>v0\.5\.0<\/code>, macOS releases also carry|macOS <code>\.pkg<\/code> packages from <code>v0\.5\.0<\/code>/, 'Source guide does not claim macOS packages were published in v0.5.0');
+assert.doesNotMatch(sourceGuide, /Windows[^<\n]{0,100}(?:Authenticode|SmartScreen|platform.?signing|publisher trust)|(?:Authenticode|SmartScreen|publisher trust)[^<\n]{0,100}Windows/i, 'Source guide omits Windows-signing discussion');
+const howStatus = howItWorks;
+assert.ok(howStatus.includes('GH_HOST') && howStatus.includes('does not independently verify that host'), 'Status documentation describes supported GitHub hosts');
+assert.ok(howStatus.includes('not verified end to end') && howStatus.includes('structured maintainer-acceptance comment'), 'Status documentation describes stack readiness and maintainer acceptance limits');
+for (const slug of ['stacked-pull-requests', 'operating-environments', 'evidence-grounding']) {
+  assert.ok(existsSync(resolve(dist, 'learn', slug, 'index.html')), `Source-backed guide is published: ${slug}`);
+  assert.ok(readFileSync(resolve(dist, 'learn', slug, 'index.html'), 'utf8').includes(`${repo}/blob/${sha}/`), `Source-backed guide links to the pinned source: ${slug}`);
+}
 for (const html of [gettingStarted, updates, readFileSync(resolve(dist, 'library/cli/garage/index.html'), 'utf8'), readFileSync(resolve(dist, 'download/index.html'), 'utf8')]) {
   assert.ok(html.includes('Gatekeeper'), 'Binary guidance discloses macOS trust limitations');
   assert.ok(html.includes('docs/release-verification.md'), 'Binary guidance links to verification instructions');

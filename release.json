@@ -1,62 +1,62 @@
 {
-  "version": "v0.5.2",
-  "revision": "1e93bc7a678e6020149a4746c7eb8229989809f1",
+  "version": "v0.6.0",
+  "revision": "a4f19e0fbdfcfaad2dc3f0ff45d51fd0fa4b337d",
   "assets": [
     {
-      "name": "garage_0.5.2_checksums.txt",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_checksums.txt"
+      "name": "garage_0.6.0_checksums.txt",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_checksums.txt"
     },
     {
-      "name": "garage_0.5.2_checksums.txt.sigstore.json",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_checksums.txt.sigstore.json"
+      "name": "garage_0.6.0_checksums.txt.sigstore.json",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_checksums.txt.sigstore.json"
     },
     {
-      "name": "garage_0.5.2_darwin_amd64.pkg",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_darwin_amd64.pkg"
+      "name": "garage_0.6.0_darwin_amd64.pkg",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_darwin_amd64.pkg"
     },
     {
-      "name": "garage_0.5.2_darwin_amd64.tar.gz",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_darwin_amd64.tar.gz"
+      "name": "garage_0.6.0_darwin_amd64.tar.gz",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_darwin_amd64.tar.gz"
     },
     {
-      "name": "garage_0.5.2_darwin_arm64.pkg",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_darwin_arm64.pkg"
+      "name": "garage_0.6.0_darwin_arm64.pkg",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_darwin_arm64.pkg"
     },
     {
-      "name": "garage_0.5.2_darwin_arm64.tar.gz",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_darwin_arm64.tar.gz"
+      "name": "garage_0.6.0_darwin_arm64.tar.gz",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_darwin_arm64.tar.gz"
     },
     {
-      "name": "garage_0.5.2_linux_amd64.deb",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_linux_amd64.deb"
+      "name": "garage_0.6.0_linux_amd64.deb",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_linux_amd64.deb"
     },
     {
-      "name": "garage_0.5.2_linux_amd64.tar.gz",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_linux_amd64.tar.gz"
+      "name": "garage_0.6.0_linux_amd64.tar.gz",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_linux_amd64.tar.gz"
     },
     {
-      "name": "garage_0.5.2_linux_arm64.deb",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_linux_arm64.deb"
+      "name": "garage_0.6.0_linux_arm64.deb",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_linux_arm64.deb"
     },
     {
-      "name": "garage_0.5.2_linux_arm64.tar.gz",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_linux_arm64.tar.gz"
+      "name": "garage_0.6.0_linux_arm64.tar.gz",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_linux_arm64.tar.gz"
     },
     {
-      "name": "garage_0.5.2_windows_amd64.zip",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_windows_amd64.zip"
+      "name": "garage_0.6.0_windows_amd64.zip",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_windows_amd64.zip"
     },
     {
-      "name": "garage_0.5.2_windows_arm64.zip",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage_0.5.2_windows_arm64.zip"
+      "name": "garage_0.6.0_windows_arm64.zip",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage_0.6.0_windows_arm64.zip"
     },
     {
-      "name": "garage-0.5.2-1.aarch64.rpm",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage-0.5.2-1.aarch64.rpm"
+      "name": "garage-0.6.0-1.aarch64.rpm",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage-0.6.0-1.aarch64.rpm"
     },
     {
-      "name": "garage-0.5.2-1.x86_64.rpm",
-      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.5.2/garage-0.5.2-1.x86_64.rpm"
+      "name": "garage-0.6.0-1.x86_64.rpm",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/download/v0.6.0/garage-0.6.0-1.x86_64.rpm"
     }
   ]
 }
