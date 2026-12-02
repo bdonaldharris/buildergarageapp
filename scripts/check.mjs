@@ -9,7 +9,7 @@ const dist = resolve('dist');
 const vercel = JSON.parse(readFileSync(resolve('vercel.json'), 'utf8'));
 assert.ok(vercel.redirects.some(rule => rule.source === '/index.html' && rule.destination === '/' && rule.permanent === true), 'Legacy homepage URL permanently redirects to root');
 const { source, repo, sha } = await frameworkSource(resolve('.'));
-const required = ['index.html', 'download/index.html', 'privacy/index.html', 'library/index.html', 'get-started/index.html', 'how-it-works/index.html', 'assets/garage-web-dashboard.png', '404.html', 'rss.xml', 'site.css', 'site.js', 'source.json'];
+const required = ['index.html', 'download/index.html', 'privacy/index.html', 'library/index.html', 'get-started/index.html', 'how-it-works/index.html', 'garage-in-action/index.html', 'assets/garage-web-dashboard.png', '404.html', 'rss.xml', 'site.css', 'site.js', 'source.json'];
 for (const file of required) if (!existsSync(resolve(dist, file))) throw new Error(`Missing build output: ${file}`);
 const library = readFileSync(resolve(dist, 'library/index.html'), 'utf8');
 if (!library.includes('aria-live') || !library.includes('Search the library')) throw new Error('Library accessibility controls missing');
@@ -101,6 +101,14 @@ for (const [label, html] of [['Home', home], ['Getting Started', gettingStarted]
 }
 assert.ok(gettingStarted.includes(`git checkout ${sha}`) && cliDetail.includes(`git checkout ${sha}`), 'Source build commands retain the exact revision');
 const howItWorks = readFileSync(resolve(dist, 'how-it-works/index.html'), 'utf8');
+assert.ok(home.includes('href="garage-in-action/"') && howItWorks.includes('href="../garage-in-action/"'), 'Home and How It Works link to the walkthrough');
+assert.ok(howItWorks.includes('reviewer, and knowledge'), 'How It Works includes the knowledge Technician');
+const inAction = readFileSync(resolve(dist, 'garage-in-action/index.html'), 'utf8');
+for (const record of ['issues/253#issuecomment-7320624457', 'issues/253#issuecomment-7320809102', 'issues/257#issuecomment-7320770097', 'issues/257#issuecomment-7321065410', 'pull/258', 'pull/259', 'issues/216', 'issues/255#issuecomment-7319293891', 'issues/255#issuecomment-7319381395', 'issues/255#issuecomment-7319598769']) {
+  assert.ok(inAction.includes(`${repo}/${record}`), `Walkthrough links to evidence: ${record}`);
+}
+assert.ok(inAction.includes('A separate example: review leads to correction') && inAction.includes('not a claim about the history above'), 'Walkthrough distinguishes separate and illustrative material');
+assert.ok(inAction.includes('did not orchestrate these activities') && inAction.includes('local history is an annotation'), 'Walkthrough preserves workflow and evidence boundaries');
 assert.ok(howItWorks.includes('garage web') && howItWorks.includes('IPv4 loopback') && howItWorks.includes('one-time browser bootstrap'), 'Dashboard documentation describes its start and access boundaries');
 assert.ok(howItWorks.includes('guarded configuration editing') && howItWorks.includes('consolidated preview') && howItWorks.includes('file changed since the preview'), 'Dashboard documentation describes guarded configuration saves');
 assert.ok(!howItWorks.includes('read-only dashboard') && !howItWorks.includes('writes no project data'), 'Dashboard documentation does not incorrectly claim all views are read-only');

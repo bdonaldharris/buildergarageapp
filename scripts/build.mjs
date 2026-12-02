@@ -95,7 +95,7 @@ write('', layout({
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">Build with AI agents.<br><span>Keep the engineering.</span></h1>
-          <p class="hero-lead">Skills, roles, and evidence-based workflows for responsible software construction. Built into your project, with you in control.</p>
+          <p class="hero-lead">Builder Garage is an engineering framework for builders and teams working with AI agents. It brings reusable practices, technology guidance, and evidence-based workflows into your project, with you in control.</p>
           <p class="actions">
             <a class="button" href="get-started/">Get started</a>
             <a class="button secondary" href="library/">Browse the Library</a>
@@ -112,6 +112,8 @@ write('', layout({
       <div class="container">
         <h2 id="workflow-title">Engineering stays in the loop.</h2>
         ${workflow}
+        <p>See how these responsibilities came together to change a real project.</p>
+        <a href="garage-in-action/">Explore Garage in Action →</a>
       </div>
     </section>
     <section class="dark section shop-section">
@@ -148,6 +150,48 @@ write('', layout({
         <div class="log"><h3>Shop log</h3><a href="updates/">Project updates →</a><a href="${repo}/tree/${sha}/docs">Engineering decisions and history</a><a href="contribute/">Help shape the framework →</a></div>
       </div>
     </section>`
+}));
+
+write('garage-in-action', layout({
+  title: 'Garage in Action', description: 'Follow a real Builder Garage change from discovery through release.', depth: '../',
+  body: `<article class="article">
+    <h1>Garage in Action</h1>
+    <div class="reading">
+      <p>How can a project make its settings easier to understand and change without losing the safeguards around them? Builder Garage faced that question when its local dashboard could show a project’s configuration but could not edit it.</p>
+      <p>The resulting configuration editor is a real example of engineering with AI agents: people and agents investigated the problem, clarified decisions, implemented and independently reviewed changes, and prepared a release. The <code>garage</code> CLI supported the project; it did not orchestrate these activities.</p>
+
+      <h2>First, understand the problem</h2>
+      <p>Discovery examined whether the dashboard could reuse the CLI’s configuration rules and how a person could preview and confirm a safe change. Its initial report suggested limiting the editable settings. Readiness later identified mistakes in that report: the existing concurrency guard did not protect the full web preview-to-save interval, and allowing writes would change the documented read-only contract. The discovery record was corrected rather than silently treated as a decision.</p>
+      <p><a href="${repo}/issues/253#issuecomment-7320624457">Read the discovery</a> · <a href="${repo}/issues/253#issuecomment-7320809102">Read the correction</a></p>
+
+      <h2>Stop for decisions and readiness</h2>
+      <p>The first readiness assessment said <strong>NOT READY</strong>: the write boundary and which settings could be edited needed a human decision, and the proposed design needed a way to detect changes after preview. The Workflow Owner decided the web view could edit every setting the CLI can change, using the same rules, while writing only the local configuration file. After the decision and a preview-token requirement were recorded, readiness reassessed the work as <strong>READY</strong>.</p>
+      <p><a href="${repo}/issues/257#issuecomment-7320770097">Initial readiness</a> · <a href="${repo}/issues/257#issuecomment-7321065410">Human decision</a> · <a href="${repo}/issues/257#issuecomment-7321127920">Reassessment</a></p>
+
+      <h2>Implement, review, and document</h2>
+      <p>The implementation reused the CLI’s configuration change pipeline. It added a dashboard settings dialog with a preview and confirmation, and refused to save if the file had changed since preview. The implementation record and pull request described validation and documentation changes; a separately invoked reviewer recorded an approval against the change. Review approval was not, by itself, permission to merge.</p>
+      <p><a href="${repo}/issues/257#issuecomment-7321461262">Implementation record</a> · <a href="${repo}/issues/257#issuecomment-7321642415">Independent review</a> · <a href="${repo}/pull/258">First pull request</a></p>
+
+      <h2>Human intent changes the direction</h2>
+      <p>The first implementation worked, but the Workflow Owner said its dialog did not match the intended experience. The owner approved a dedicated Configuration view instead. A new readiness assessment and implementation sequence followed, with a consolidated preview for edits across categories. The revised change received an independent review, and the owner separately recorded that the user-facing inspection passed. This was a change in product direction, not the review-correction cycle described below.</p>
+      <p><a href="${repo}/issues/257#issuecomment-7322205333">UI direction decision</a> · <a href="${repo}/issues/257#issuecomment-7322426459">Revised readiness</a> · <a href="${repo}/issues/257#issuecomment-7323563884">Independent review</a> · <a href="${repo}/issues/257#issuecomment-7324600265">Human inspection</a> · <a href="${repo}/pull/259">Revised pull request</a></p>
+
+      <h2>Integrate and ship</h2>
+      <p>Both configuration-editor pull requests were included in the v0.6.0 release record. Release readiness, human promotion acceptance, and separately authorized promotion were recorded before publication. The release made the change available; it did not deploy it to every project. The pull request also noted that an already running dashboard must be restarted from the new build.</p>
+      <p><a href="${repo}/issues/216">Release record</a> · <a href="${repo}/issues/216#issuecomment-7349189664">Promotion acceptance</a> · <a href="${repo}/issues/216#issuecomment-7349350518">Promotion record</a> · <a href="${repo}/releases/tag/v0.6.0">v0.6.0 release</a></p>
+
+      <h2>A separate example: review leads to correction</h2>
+      <p>In a different dashboard change, an independent reviewer found that an activity-row alignment fix caused overlapping text at a narrow desktop width. The implementer recorded a correction and its validation; the reviewer re-examined it and recorded approval. That change was integrated separately. The records describe what was observed and reviewed, not a guarantee that every defect was found.</p>
+      <p><a href="${repo}/issues/255#issuecomment-7319293891">Changes requested</a> · <a href="${repo}/issues/255#issuecomment-7319381395">Correction</a> · <a href="${repo}/issues/255#issuecomment-7319598769">Re-review</a> · <a href="${repo}/pull/256">Pull request</a></p>
+
+      <h2>How the pieces fit your project</h2>
+      <p>For an illustrative setup—not a claim about the history above—a builder can initialize project choices with <code>garage init</code>, choose human authorities and policies, and explicitly adopt technology manuals. The CLI can install the canonical skills and adopted manuals for declared targets. Skills describe bounded procedures for activities such as discovery, planning, implementation, and review; manuals provide guidance rather than workflow requirements.</p>
+      <p>A person directs the work and makes the decisions reserved for human authorities. Agents use the applicable procedures and record required evidence on GitHub issues or pull requests. The CLI can also show workflow status and private local history; local history is an annotation, not the authoritative record. <a href="../get-started/">See project setup</a> and <a href="../learn/manuals/">how manuals are adopted</a>.</p>
+      <p>Other activities can help before or after a change: the project-spec skill can draft a specification, and the knowledge skill can explain an implementation grounded in evidence. These are optional capabilities, not events asserted to have occurred in the example. Not every change needs a separate discovery or readiness pass. <a href="../library/">Explore the skills and manuals</a>.</p>
+      <p>Builder Garage’s full governed workflow is built around GitHub issues and pull requests. Configuration, skill installation, and some conversational activities can also work in other environments, with limits. <a href="../learn/operating-environments/">See operating-environment support</a>.</p>
+      <p><a href="../how-it-works/">Learn how Builder Garage works →</a></p>
+    </div>
+  </article>`
 }));
 
 function libraryPage() {
@@ -310,10 +354,11 @@ write('how-it-works', layout({
     <section class="dark section"><div class="container">${workflow}</div></section>
     <section class="content">
       <p>The five-step flow is an overview, not a mandatory checklist. Discovery applicability is configured by the project; a separate readiness pass depends on the change's uncertainty and complexity.</p>
+      <p><a href="../garage-in-action/">See Garage in Action: a real change from discovery to release →</a></p>
       <h2>Five conceptual shop areas</h2>
       <p>Workbench holds procedures; Crew defines who acts; Inspection defines independent verification; Shipping covers integration and promotion; Manuals provide technology guidance. These are responsibilities, not five implemented runtime products.</p>
       <h2>Roles and workflow positions</h2>
-      <p>The Technician roles are discovery, readiness, planner, implementer, and reviewer. Human authorities make workflow, change-acceptance, and product-intent decisions. Agent #1 and Agent #2 are workflow positions, not interchangeable personas.</p>
+      <p>The Technician roles are discovery, readiness, planner, implementer, reviewer, and knowledge. Human authorities make workflow, change-acceptance, and product-intent decisions. Agent #1 and Agent #2 are workflow positions, not interchangeable personas.</p>
       <div class="path-grid">
         <article><h3>Agent #1 — Implementation</h3><p>The implementer owns scoped implementation, correction, validation, and integration-PR finalization. It stops at an independent-review handoff.</p></article>
         <article><h3>Agent #2 — Independent review</h3><p>A separately invoked reviewer inspects the complete artifact and records its disposition on the governing issue or PR. It never implements or corrects that artifact.</p></article>

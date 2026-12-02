@@ -43,7 +43,7 @@ Edit `site.css` for the sectioned stylesheet, `site.js` for interactions, and `s
 
 Brand images and self-hosted Latin-subset Archivo, Inter, and JetBrains Mono fonts live in `assets/` and are copied into each build. Font faces use `font-display: swap`; the display and body faces used above the fold are preloaded. Font licenses are included in `assets/fonts/OFL-*.txt`. No external font service or temporary handoff directory is required.
 
-The homepage leads with a prominent centered logo above the headline and copyable npm-install snippet, followed by a five-step workflow. Open shop-floor columns and ruled adoption paths lead to CLI, Skills, and Manuals category links that open the corresponding Library filter. How It Works explains the on-demand local dashboard and its guarded configuration editor, alongside an earlier redacted screenshot clearly identified as such.
+The homepage leads with a prominent centered logo above the headline and copyable npm-install snippet, followed by a five-step workflow. Home and How It Works link to Garage in Action, a source-linked account of the configuration editor's development with a separate correction example. Open shop-floor columns and ruled adoption paths lead to CLI, Skills, and Manuals category links that open the corresponding Library filter. How It Works explains the on-demand local dashboard and its guarded configuration editor, alongside an earlier redacted screenshot clearly identified as such.
 
 Page and section headings establish hierarchy without eyebrow labels. Workflow step numbers, status badges, and artifact tags remain functional UI.
 
@@ -55,7 +55,7 @@ The footer links to a website privacy policy generated in `scripts/build.mjs`. R
 
 Learn guides use a 1200px article shell with prose capped at 75ch. Tables and code can use the full inner width; tables use 16px text and keyboard-focusable horizontal scrolling when needed. Mobile guides retain 16px gutters.
 
-Keep build provenance out of the main reading flow: Updates holds the framework version and revision, linked as "Source details" from every footer. Artifact revisions and skill file inventories live in collapsed technical details; roles, provisional status, and installation requirements stay visible. Guide headers link to their pinned source without repeating repository paths or revisions. The source-build guide notes its snapshot and links to current downloads. The generator corrects stale release wording, including the first published macOS package release (`v0.5.1`), and removes Windows-signing discussion from the rendered guide. Review those edits when updating the snapshot.
+Keep build provenance out of the main reading flow: Updates holds the framework version and revision, linked as "Source details" from every footer. Artifact revisions and skill file inventories live in collapsed technical details; roles, provisional status, and installation requirements stay visible. Guide headers link to their pinned source without repeating repository paths or revisions. The source-build guide notes its snapshot and links to current downloads. Review Garage in Action's capability and maturity claims against each new source snapshot; its historical issue and release links describe specific past events. The generator corrects stale release wording, including the first published macOS package release (`v0.5.1`), and removes Windows-signing discussion from the rendered guide. Review those edits when updating the snapshot.
 
 ## Publish
 
