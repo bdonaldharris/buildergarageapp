@@ -82,8 +82,10 @@ assert.ok(!library.includes('Generated from Builder Garage') && !library.include
 assert.doesNotMatch(library, /class="(?:artifact|detail-panel|detail-placeholder)\b|class="resource-row selected"/, 'The Library has no inline details or preselected resource');
 const gettingStarted = readFileSync(resolve(dist, 'get-started/index.html'), 'utf8');
 assert.ok(!gettingStarted.includes('Verified against'));
-assert.ok(gettingStarted.includes('~/.cursor/skills') && gettingStarted.includes('Cursor uses its default path'), 'Getting Started documents the Cursor target and path behavior');
-assert.ok(gettingStarted.includes('refuses to install when it detects a collision'), 'Getting Started explains the collision blocker');
+assert.ok(gettingStarted.includes('~/.cursor/skills') && gettingStarted.includes('~/.warp/skills') && gettingStarted.includes('Cursor and Warp desktop have no path override'), 'Getting Started documents Cursor and Warp target paths');
+assert.ok(gettingStarted.includes('Warp desktop identity is reported as Unverified') || gettingStarted.includes('its desktop identity is reported as Unverified'), 'Getting Started explains Warp desktop identity limits');
+assert.ok(gettingStarted.includes('Identical Garage-managed peer copies can coexist') && gettingStarted.includes('unmanaged peer copies remain blocking collisions'), 'Getting Started distinguishes coexistence from blocking collisions');
+assert.ok(gettingStarted.includes('Existing placeholder authorities fail validation') && gettingStarted.includes('including companion settings'), 'Getting Started describes configuration changes');
 const learn = readFileSync(resolve(dist, 'learn/index.html'), 'utf8');
 assert.ok(!learn.includes('<small>'), 'Guide listings omit repository paths and redundant labels');
 for (const guide of catalog.guides) {
@@ -116,7 +118,8 @@ assert.ok(howItWorks.includes('assets/garage-web-dashboard.png') && howItWorks.i
 assert.ok(howItWorks.includes('Cursor status has been edited'), 'Dashboard caption discloses the illustrative status edit');
 assert.ok(howItWorks.includes('current dashboard also includes a guarded configuration editor'), 'Dashboard caption identifies the screenshot as an earlier view');
 const skillGuide = readFileSync(resolve(dist, 'learn/skill-installation/index.html'), 'utf8');
-assert.ok(skillGuide.includes('Claude Code, Codex, Copilot CLI, and Cursor') && !skillGuide.includes('three confirmed'), 'Skill guide lists the four managed targets');
+assert.ok(skillGuide.includes('warp-desktop') && skillGuide.includes('~/.warp/skills') && skillGuide.includes('Unverified'), 'Skill guide describes Warp desktop support and identity limits');
+assert.ok(skillGuide.includes('no blocking collision') && !skillGuide.includes('no leftover modified manual, and no collision.'), 'Skill guide distinguishes blocking collisions from coexistence');
 const release = loadRelease();
 const releaseUrl = `${repo}/releases/tag/${release.version}`;
 for (const page of ['download/index.html', 'learn/build-from-source/index.html']) {
@@ -140,6 +143,10 @@ for (const html of [gettingStarted, updates, readFileSync(resolve(dist, 'library
   assert.ok(html.includes('Gatekeeper'), 'Binary guidance discloses macOS trust limitations');
   assert.ok(html.includes('docs/release-verification.md'), 'Binary guidance links to verification instructions');
 }
+for (const [label, html] of [['Getting Started', gettingStarted], ['CLI detail', cliDetail], ['Download', readFileSync(resolve(dist, 'download/index.html'), 'utf8')]]) {
+  assert.ok(html.includes('type -a garage') && html.includes('which garage') && html.includes('#unexpected-version-after-installation'), `${label} explains PATH conflicts`);
+}
+assert.ok(gettingStarted.includes('--allow-shadow') && cliDetail.includes('--allow-shadow'), 'Source installation guidance explains shadow detection');
 const download = readFileSync(resolve(dist, 'download/index.html'), 'utf8');
 assert.ok(download.includes('<fieldset class="os-selector" hidden>') && !download.includes('id="download-os"'), 'OS choices are enhanced without hiding downloads when JavaScript is unavailable');
 for (const os of ['windows', 'macos', 'linux']) {
@@ -180,6 +187,8 @@ for (const artifact of catalog.artifacts) {
   assert.ok(!detail.includes('<dt>Type</dt>'), `Artifact omits redundant type description: ${artifact.name}`);
   const primary = detail.replace(technical, '');
   if (artifact.type === 'skills') {
+    assert.ok(detail.includes('Warp desktop') && detail.includes('~/.warp/skills') && detail.includes('Unverified'), `Skill detail describes Warp desktop: ${artifact.name}`);
+    assert.ok(detail.includes('Identical Garage-managed peer copies can coexist') && detail.includes('blocking collisions'), `Skill detail explains collision behavior: ${artifact.name}`);
     assert.ok(technical.includes('<dt>Files</dt>') && !primary.includes('<dt>Files</dt>'), `File inventory is collapsed: ${artifact.name}`);
     assert.ok(primary.includes(`<dt>Technician role</dt><dd>${artifact.role}</dd>`), `Role stays visible: ${artifact.name}`);
   } else {

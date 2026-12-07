@@ -25,7 +25,7 @@ const text = p => readFileSync(resolve(source, p), 'utf8');
 const goVersion = text('go.mod').match(/^go (\S+)$/m)?.[1];
 if (!goVersion) throw new Error('Framework go.mod is missing its Go version.');
 const sourceInstall = `git clone ${repo}.git\ncd builder-garage\ngit checkout ${sha}\n./install.sh\ngarage version`;
-const installRequirements = `Requires Go ${goVersion} to build. The source installer supports macOS and Linux and installs to ~/.local/bin without changing PATH. On Windows, build by hand.`;
+const installRequirements = `Requires Go ${goVersion} to build. The source installer supports macOS and Linux and installs to ~/.local/bin without changing PATH. A new install that would shadow another garage executable on PATH is refused unless --allow-shadow is specified. On Windows, build by hand.`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const summary = s => s.replace(/^Shorthand:\s*[^.]+\.\s*/i, '').split(/(?<=[.!?])\s/)[0].replace(/\s+/g, ' ').trim();
 function frontmatter(value) { const m = value.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/); if (!m) return [{}, value]; const data = {}; for (const line of m[1].split('\n')) { const kv = line.match(/^\s*([\w.-]+):\s*(.*)$/); if (kv) data[kv[1]] = kv[2].replace(/^['"]|['"]$/g, ''); } return [data, m[2]]; }
@@ -72,9 +72,10 @@ function footer(depth='') { return `<footer><img src="${depth}assets/logo.png" a
 function layout({ title, description, current='', depth='', body }) { return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${depth}assets/workshop.png"><title>${esc(title)} · Builder Garage</title><link rel="preload" href="${depth}assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${depth}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${depth}assets/fonts/fonts.css"><link rel="stylesheet" href="${depth}site.css"></head><body>${nav(current,depth)}<main id="main">${body}</main>${footer(depth)}<script src="${depth}site.js"></script></body></html>`; }
 const code = (value, title='') => `<div class="code">${title?`<b>${esc(title)}</b>`:''}<button class="copy" aria-label="Copy commands">Copy</button><pre>${esc(value)}</pre><span class="copy-live" aria-live="polite"></span></div>`;
 const npmCommand = 'npm install -g @buildergarage/garage';
-const npmInstall = `<p>On macOS or Linux with Node.js 20 or later, install the <a href="https://www.npmjs.com/package/@buildergarage/garage">official npm package</a>:</p>${code(npmCommand)}<p>Run <code>garage version</code> to confirm it’s installed. Use the full scoped name; the unscoped npm package <code>garage</code> is unrelated.</p>`;
-const brewCommand = 'brew tap bdonaldharris/tap\nbrew trust --tap bdonaldharris/tap\nbrew install --cask bdonaldharris/tap/garage\ngarage version';
-const brewInstall = `<h3>Install with Homebrew</h3><p>On macOS and Linux, use the Builder Garage tap. Use the full cask name: the unrelated Homebrew core formula named <code>garage</code> installs a different product.</p>${code(brewCommand)}<p>Review the <a href="${releaseVerification}#homebrew-macos-and-linux">Homebrew instructions</a> and use one installation method at a time.</p>`;
+const pathGuidance = `<p>Use one installation method at a time. If <code>garage version</code> shows an unexpected version, <code>which garage</code> identifies the active executable and <code>type -a garage</code> lists matching executables on macOS and Linux. See <a href="${releaseVerification}#unexpected-version-after-installation">PATH troubleshooting</a>.</p>`;
+const npmInstall = `<p>On macOS or Linux with Node.js 20 or later, install the <a href="https://www.npmjs.com/package/@buildergarage/garage">official npm package</a>:</p>${code(npmCommand)}<p>Check the installed version with <code>"$(npm config get prefix)/bin/garage" version</code>. Use the full scoped name; the unscoped npm package <code>garage</code> is unrelated.</p>${pathGuidance}`;
+const brewCommand = 'brew tap bdonaldharris/tap\nbrew trust --tap bdonaldharris/tap\nbrew install --cask bdonaldharris/tap/garage\n"$(brew --prefix)/bin/garage" version';
+const brewInstall = `<h3>Install with Homebrew</h3><p>On macOS and Linux, use the Builder Garage tap. Use the full cask name: the unrelated Homebrew core formula named <code>garage</code> installs a different product.</p>${code(brewCommand)}<p>Review the <a href="${releaseVerification}#homebrew-macos-and-linux">Homebrew instructions</a>.</p>${pathGuidance}`;
 const pageHead = (title,lead,aside='') => `<section class="page-head"><div><h1>${title}</h1><p>${lead}</p></div>${aside}</section>`;
 function write(path, html) { const file = resolve(out, path, 'index.html'); mkdirSync(dirname(file), {recursive:true}); writeFileSync(file, openExternalLinks(html)); }
 const resourceIcons = {
@@ -226,7 +227,7 @@ function artifactDetail(a, depth = '') {
       <section id="cli-panel" role="tabpanel" hidden>
         <p>From a project with valid configuration and declared skill targets, install and verify the complete embedded canonical skill set, together with the manuals the project adopts:</p>
         ${code('garage config validate\ngarage skills install\ngarage skills verify')}
-        <p>The CLI supports user-scope targets for Claude Code, Codex, Copilot CLI, and Cursor, not individual-skill or project-scope installs. Cursor uses <code>~/.cursor/skills</code> and has no path override. Harness path behavior was confirmed on macOS; Linux and Windows harness behavior remains unconfirmed. Existing unmanaged or modified copies require explicit replacement consent and a backup. A detected collision must be resolved separately; the installer does not override it. See <a href="${depth}learn/skill-installation/">skill installation</a>.</p>
+        <p>The CLI supports user-scope targets for Claude Code, Codex, Copilot CLI, Cursor, and Warp desktop, not individual-skill or project-scope installs. Cursor and Warp desktop use <code>~/.cursor/skills</code> and <code>~/.warp/skills</code> respectively, with no path override. Warp desktop identity is reported as Unverified; the standalone Warp Agent CLI is not a desktop version proxy. Harness path and collision behavior for the original targets was confirmed on macOS; Linux and Windows behavior remains unconfirmed. Existing unmanaged or modified copies at the target require explicit replacement consent and a backup. Identical Garage-managed peer copies can coexist; blocking collisions must be resolved separately and cannot be overridden. See <a href="${depth}learn/skill-installation/">skill installation</a>.</p>
       </section>
     </div>`;
   } else if (isManual) {
@@ -240,6 +241,7 @@ function artifactDetail(a, depth = '') {
       <h2>Download a prebuilt CLI</h2>${releaseInfo}
       <h2>Or build from source</h2>${code(sourceInstall, 'macOS and Linux')}
       <p>${esc(installRequirements)} Compiled executables do not require Go at run time.</p>
+      ${pathGuidance}
       <p>A plain <code>go build ./cmd/garage</code> reports <code>dev</code>; the source installer derives its version from Git.</p>
       <p><a href="${depth}learn/build-from-source/#build-by-hand">Build by hand, including on Windows →</a></p>`;
   }
@@ -314,6 +316,7 @@ const harness = `<table><thead><tr><th>Harness</th><th>CLI-managed user director
   <tr><th>Codex</th><td><code>~/.codex/skills</code></td></tr>
   <tr><th>Copilot CLI</th><td><code>~/.copilot/skills</code></td></tr>
   <tr><th>Cursor</th><td><code>~/.cursor/skills</code></td></tr>
+  <tr><th>Warp desktop</th><td><code>~/.warp/skills</code></td></tr>
 </tbody></table>`;
 write('get-started', layout({
   title: 'Get started', description: 'Choose a Builder Garage adoption path.', current: 'get-started/', depth: '../',
@@ -326,16 +329,18 @@ write('get-started', layout({
           <p>On macOS and Linux, you can also <a href="../learn/build-from-source/#install-a-release">install a verified release with <code>install.sh</code></a> or use the <a href="../download/">Homebrew cask</a>. macOS also offers signed <code>.pkg</code> installers; Linux offers <code>.deb</code> and <code>.rpm</code> packages.</p>
           <h3>Or build from source</h3><p>Install the CLI from the verified source revision:</p>${code(sourceInstall, 'macOS and Linux')}
           <p>${esc(installRequirements)} If <code>~/.local/bin</code> is not on PATH, follow the installer's instructions before continuing.</p>
+          ${pathGuidance}
           <p><a href="../learn/build-from-source/#build-by-hand">Windows and manual builds →</a></p>
           <h3>Configure your project</h3>
           <p>Run these from your project's root. In a terminal, <code>garage init</code> guides you through human authorities, policies, manuals, and skill targets, then asks for confirmation.</p>
+          <p>Use real authority roles and members, not placeholders such as <code>ROLE</code> or <code>TBD</code>. Existing placeholder authorities fail validation and must be corrected in the configuration file before using <code>garage config set</code> or <code>unset</code>. <code>garage config show</code> displays every setting, including companion settings.</p>
           ${code('garage init\ngarage config validate\ngarage skills install\ngarage skills verify', 'from your project root')}
-          <p class="callout">Declare at least one supported user-scope skill target before installing. Downloading or building the CLI does not install skills; <code>garage skills install</code> separately installs the complete embedded canonical skill set and adopted manuals. It refuses to install when it detects a collision; resolve collisions before retrying. It never invokes an agent or advances a workflow.</p>
+          <p class="callout">Declare at least one supported user-scope skill target before installing. Downloading or building the CLI does not install skills; <code>garage skills install</code> separately installs the complete embedded canonical skill set and adopted manuals. Identical Garage-managed peer copies can coexist; modified, different-revision, or unmanaged peer copies remain blocking collisions and must be resolved before retrying. Installation never invokes an agent or advances a workflow.</p>
         </article>
         <article id="artifacts"><span class="tag">PATH B</span><h2>Use individual artifacts</h2>
           <p>Download a skill ZIP or manual Markdown file from the Library. Preserve each skill's directory structure and follow your harness's skill-location rules.</p>
           ${harness}
-          <p>These are the CLI's default user-scope paths. It also honors <code>CLAUDE_CONFIG_DIR</code>, <code>CODEX_HOME</code>, and <code>COPILOT_HOME</code>; Cursor uses its default path without an override. Project-scope installs are not supported by the CLI. Harness path behavior was confirmed on macOS; Linux and Windows harness behavior remains unconfirmed.</p>
+          <p>These are the CLI's default user-scope paths. It also honors <code>CLAUDE_CONFIG_DIR</code>, <code>CODEX_HOME</code>, and <code>COPILOT_HOME</code>; Cursor and Warp desktop have no path override. Project-scope installs are not supported by the CLI. Path and collision behavior for the original targets was confirmed on macOS; Linux and Windows behavior remains unconfirmed. Warp desktop is supported on macOS, Linux, and Windows, but its desktop identity is reported as Unverified because there is no stable cross-platform probe; the standalone Warp Agent CLI is not used as a proxy.</p>
           <p><a class="button" href="../library/">Browse the Library</a></p>
           <p class="callout">Hand-placed skills are unmanaged, not standalone executables. Canonical skills use <code>garage config validate</code> when resolving project choices, so those steps still require the CLI on PATH and valid configuration. Manuals apply only when the project adopts them. Read <a href="../learn/configuration/#how-the-skills-read-the-configuration">the configuration contract</a> before use.</p>
         </article>
@@ -403,8 +408,8 @@ for (const [guideSlug, guideTitle, guidePath] of guideFiles) {
   }
   if (guidePath === 'docs/skill-installation.md') {
     markdown = markdown.replace(
-      /Only user scope is supported\. Project-scope installs, and harnesses other than the three confirmed ones, are not\./,
-      'Only user-scope installs are supported. The four managed targets are Claude Code, Codex, Copilot CLI, and Cursor; project-scope installs are not supported.'
+      'with no Extra skill, no leftover modified manual, and no collision.',
+      'with no Extra skill, no leftover modified manual, and no blocking collision.'
     );
   }
   const body = renderMarkdown(markdown, { source, repo, sha, path: guidePath });
