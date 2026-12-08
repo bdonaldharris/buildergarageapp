@@ -86,6 +86,8 @@ assert.ok(gettingStarted.includes('~/.cursor/skills') && gettingStarted.includes
 assert.ok(gettingStarted.includes('Warp desktop identity is reported as Unverified') || gettingStarted.includes('its desktop identity is reported as Unverified'), 'Getting Started explains Warp desktop identity limits');
 assert.ok(gettingStarted.includes('Identical Garage-managed peer copies can coexist') && gettingStarted.includes('unmanaged peer copies remain blocking collisions'), 'Getting Started distinguishes coexistence from blocking collisions');
 assert.ok(gettingStarted.includes('Existing placeholder authorities fail validation') && gettingStarted.includes('including companion settings'), 'Getting Started describes configuration changes');
+assert.ok(gettingStarted.includes('an issue, choose none, or configure GitHub Discussions categories') && gettingStarted.includes('v0.8.0 or later'), 'Getting Started explains the optional Discussions destination and minimum version');
+assert.ok(gettingStarted.includes('not whether they exist or Discussions is enabled') && gettingStarted.includes('../learn/configuration/#github-discussions-as-the-suggestions-backlog'), 'Getting Started describes offline validation and links to setup');
 const learn = readFileSync(resolve(dist, 'learn/index.html'), 'utf8');
 assert.ok(!learn.includes('<small>'), 'Guide listings omit repository paths and redundant labels');
 for (const guide of catalog.guides) {
@@ -105,6 +107,15 @@ assert.ok(gettingStarted.includes(`git checkout ${sha}`) && cliDetail.includes(`
 const howItWorks = readFileSync(resolve(dist, 'how-it-works/index.html'), 'utf8');
 assert.ok(home.includes('href="garage-in-action/"') && howItWorks.includes('href="../garage-in-action/"'), 'Home and How It Works link to the walkthrough');
 assert.ok(howItWorks.includes('reviewer, and knowledge'), 'How It Works includes the knowledge Technician');
+assert.ok(howItWorks.includes('agents following the canonical skills use authenticated') && howItWorks.includes('The CLI configures the destination but does not post suggestions or run the workflow'), 'How It Works distinguishes agent and CLI responsibilities');
+assert.ok(howItWorks.includes('a discussion does not authorize implementation') && howItWorks.includes('Blocking findings and required review evidence remain on the governing issue or pull request'), 'How It Works preserves decisions and review evidence boundaries');
+assert.ok(howItWorks.includes('the agent reports it and retains the observation in the review record'), 'How It Works describes an unavailable suggestions destination');
+const contribute = readFileSync(resolve(dist, 'contribute/index.html'), 'utf8');
+for (const category of ['suggestions', 'explorations', 'bugs', 'questions']) {
+  assert.ok(contribute.includes(`${repo}/discussions/categories/${category}`), `Contribute links to ${category} discussions`);
+}
+assert.ok(contribute.includes('Questions is community support, not a backlog destination') && contribute.includes('A discussion alone does not authorize implementation'), 'Contribute distinguishes community questions and implementation authority');
+assert.ok(contribute.includes('may be proposed directly as a pull request without an issue') && contribute.includes('Report vulnerabilities privately'), 'Contribute preserves small-correction and security routes');
 const inAction = readFileSync(resolve(dist, 'garage-in-action/index.html'), 'utf8');
 for (const record of ['issues/253#issuecomment-7320624457', 'issues/253#issuecomment-7320809102', 'issues/257#issuecomment-7320770097', 'issues/257#issuecomment-7321065410', 'pull/258', 'pull/259', 'issues/216', 'issues/255#issuecomment-7319293891', 'issues/255#issuecomment-7319381395', 'issues/255#issuecomment-7319598769']) {
   assert.ok(inAction.includes(`${repo}/${record}`), `Walkthrough links to evidence: ${record}`);
@@ -120,6 +131,8 @@ assert.ok(howItWorks.includes('current dashboard also includes a guarded configu
 const skillGuide = readFileSync(resolve(dist, 'learn/skill-installation/index.html'), 'utf8');
 assert.ok(skillGuide.includes('warp-desktop') && skillGuide.includes('~/.warp/skills') && skillGuide.includes('Unverified'), 'Skill guide describes Warp desktop support and identity limits');
 assert.ok(skillGuide.includes('no blocking collision') && !skillGuide.includes('no leftover modified manual, and no collision.'), 'Skill guide distinguishes blocking collisions from coexistence');
+const configurationGuide = readFileSync(resolve(dist, 'learn/configuration/index.html'), 'utf8');
+assert.ok(configurationGuide.includes('id="github-discussions-as-the-suggestions-backlog"') && configurationGuide.includes('does not check that Discussions is enabled'), 'Configuration guide includes Discussions and offline validation limits');
 const release = loadRelease();
 const releaseUrl = `${repo}/releases/tag/${release.version}`;
 for (const page of ['download/index.html', 'learn/build-from-source/index.html']) {

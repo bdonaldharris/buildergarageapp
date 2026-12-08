@@ -1,14 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Builder Garage guide: Project configuration."><meta property="og:title" content="Project configuration"><meta property="og:description" content="Builder Garage guide: Project configuration."><meta property="og:image" content="../../assets/workshop.png"><title>Project configuration · Builder Garage</title><link rel="preload" href="../../assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/fonts/fonts.css"><link rel="stylesheet" href="../../site.css"></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/"><img src="../../assets/logo.png" alt="Builder Garage"></a><button class="menu" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button><nav id="site-nav" aria-label="Primary"><a  href="../../how-it-works/">How it works</a><a  href="../../get-started/">Get Started</a><a  href="../../library/">Library</a><a aria-current="page" href="../../learn/">Learn</a><a  href="../../updates/">Updates</a><a class="github" href="https://github.com/bdonaldharris/builder-garage" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></header><main id="main"><article class="article"><a class="back" href="../">← Learn</a><h1>Project configuration</h1><p><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/configuration.md" target="_blank" rel="noopener noreferrer">View source ↗</a></p><div class="reading"><h1 id="project-configuration">Project Configuration</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Builder Garage guide: Project configuration."><meta property="og:title" content="Project configuration"><meta property="og:description" content="Builder Garage guide: Project configuration."><meta property="og:image" content="../../assets/workshop.png"><title>Project configuration · Builder Garage</title><link rel="preload" href="../../assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/fonts/fonts.css"><link rel="stylesheet" href="../../site.css"></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/"><img src="../../assets/logo.png" alt="Builder Garage"></a><button class="menu" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button><nav id="site-nav" aria-label="Primary"><a  href="../../how-it-works/">How it works</a><a  href="../../get-started/">Get Started</a><a  href="../../library/">Library</a><a aria-current="page" href="../../learn/">Learn</a><a  href="../../updates/">Updates</a><a class="github" href="https://github.com/bdonaldharris/builder-garage" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></header><main id="main"><article class="article"><a class="back" href="../">← Learn</a><h1>Project configuration</h1><p><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/configuration.md" target="_blank" rel="noopener noreferrer">View source ↗</a></p><div class="reading"><h1 id="project-configuration">Project Configuration</h1>
 <p><strong>Schema version:</strong> 2
 <strong>Status:</strong> Canonical. Defined under <a href="https://github.com/bdonaldharris/builder-garage/issues/35" target="_blank" rel="noopener noreferrer">#35</a>, following the <a href="https://github.com/bdonaldharris/builder-garage/issues/35#issuecomment-6842152164" target="_blank" rel="noopener noreferrer">#35 maintainer decision</a> and the <a href="https://github.com/bdonaldharris/builder-garage/issues/35#issuecomment-6839187808" target="_blank" rel="noopener noreferrer">#33/#35 decision</a>.</p>
 <p>A project&#39;s Builder Garage configuration lives in one file, <code>.garage/config.yaml</code>, at the project root. It is the sole canonical source of the project&#39;s configured choices. It is tracked with the project and changes through the project&#39;s normal review process.</p>
-<p><code>.garage/</code> may also hold <code>.garage/prompts/</code>, where <a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/skills/prompt-authoring-workflow/SKILL.md" target="_blank" rel="noopener noreferrer">prompt-authoring-workflow</a> saves prompts by default when the Builder asks to save one. Saved prompts are not configuration: <code>garage</code> never reads them, and no skill takes a project value from one.</p>
+<p><code>.garage/</code> may also hold <code>.garage/prompts/</code>, where <a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/skills/prompt-authoring-workflow/SKILL.md" target="_blank" rel="noopener noreferrer">prompt-authoring-workflow</a> saves prompts by default when the Builder asks to save one. Saved prompts are not configuration: <code>garage</code> never reads them, and no skill takes a project value from one.</p>
 <p>The file has two sections:</p>
 <ul>
-<li><strong><code>project</code></strong> holds the project&#39;s values at the extension points that the <a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md" target="_blank" rel="noopener noreferrer">extension-point registry</a> declares. Nothing else in the responsibility model is configurable, and no value can weaken the <a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/responsibility-floor.md" target="_blank" rel="noopener noreferrer">responsibility floor</a>.</li>
-<li><strong><code>tooling</code></strong> holds Garage tooling settings, documented in <a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/tooling-configuration.md" target="_blank" rel="noopener noreferrer">Tooling configuration</a>. Tooling settings are outside the registry and grant no workflow authority.</li>
+<li><strong><code>project</code></strong> holds the project&#39;s values at the extension points that the <a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md" target="_blank" rel="noopener noreferrer">extension-point registry</a> declares. Nothing else in the responsibility model is configurable, and no value can weaken the <a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/responsibility-floor.md" target="_blank" rel="noopener noreferrer">responsibility floor</a>.</li>
+<li><strong><code>tooling</code></strong> holds Garage tooling settings, documented in <a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/tooling-configuration.md" target="_blank" rel="noopener noreferrer">Tooling configuration</a>. Tooling settings are outside the registry and grant no workflow authority.</li>
 </ul>
-<p>The canonical <a href="https://github.com/bdonaldharris/builder-garage/tree/3d30456944994154cdb848ba2a489321514c212e/skills/" target="_blank" rel="noopener noreferrer">skills</a> read this file, as described in <a href="#how-the-skills-read-the-configuration">How the skills read the configuration</a>.</p>
+<p>The canonical <a href="https://github.com/bdonaldharris/builder-garage/tree/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/skills/" target="_blank" rel="noopener noreferrer">skills</a> read this file, as described in <a href="#how-the-skills-read-the-configuration">How the skills read the configuration</a>.</p>
 <h2 id="the-project-section">The <code>project</code> section</h2>
 <p>Each key carries one extension point. The registry defines its allowed values, default, and constraint; this table gives only the YAML shape.</p>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -22,73 +22,73 @@
 </thead>
 <tbody><tr>
 <td><code>integration_branch</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e1-integration-branch" target="_blank" rel="noopener noreferrer">E1</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e1-integration-branch" target="_blank" rel="noopener noreferrer">E1</a></td>
 <td>A branch name</td>
 <td>The default, <code>staging</code>, applies</td>
 </tr>
 <tr>
 <td><code>pr_review_triggers</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e2-additional-pr-review-triggers" target="_blank" rel="noopener noreferrer">E2</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e2-additional-pr-review-triggers" target="_blank" rel="noopener noreferrer">E2</a></td>
 <td>A list of <code>{name, applies_when}</code></td>
 <td>Only the two minimum triggers apply</td>
 </tr>
 <tr>
 <td><code>automated_reviewer</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e3-automated-reviewer" target="_blank" rel="noopener noreferrer">E3</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e3-automated-reviewer" target="_blank" rel="noopener noreferrer">E3</a></td>
 <td><code>{name, request}</code>: the reviewer and how its review is requested</td>
 <td>No automated reviewer</td>
 </tr>
 <tr>
 <td><code>small_corrections</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e4-small-correction-entry-path" target="_blank" rel="noopener noreferrer">E4</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e4-small-correction-entry-path" target="_blank" rel="noopener noreferrer">E4</a></td>
 <td><code>{enabled, without_issue}</code></td>
 <td>Disabled</td>
 </tr>
 <tr>
 <td><code>discovery</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e5-discovery-applicability" target="_blank" rel="noopener noreferrer">E5</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e5-discovery-applicability" target="_blank" rel="noopener noreferrer">E5</a></td>
 <td><code>{mode}</code>, where <code>mode</code> is <code>implementer-judgment</code> or <code>triggers</code>; with <code>triggers</code>, also a non-empty <code>triggers</code> list of <code>{name, applies_when}</code></td>
 <td><strong>Required.</strong> There is no default.</td>
 </tr>
 <tr>
 <td><code>release_conditions</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e6-release-and-evidence-conditions" target="_blank" rel="noopener noreferrer">E6</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e6-release-and-evidence-conditions" target="_blank" rel="noopener noreferrer">E6</a></td>
 <td>A list of <code>{name, applies_when, required_evidence}</code></td>
 <td>None</td>
 </tr>
 <tr>
 <td><code>suggestions_backlog</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e7-improvement-suggestions-backlog" target="_blank" rel="noopener noreferrer">E7</a></td>
-<td>An issue reference such as <code>&quot;#24&quot;</code>, or <code>none</code></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e7-improvement-suggestions-backlog" target="_blank" rel="noopener noreferrer">E7</a></td>
+<td>An issue reference such as <code>&quot;#24&quot;</code>, <code>none</code>, or <code>{destination, categories}</code>, where <code>destination</code> is <code>discussions</code> and <code>categories</code> is a non-empty list of <code>{name, applies_when}</code>, each <code>name</code> an existing Discussion category&#39;s slug. See <a href="#github-discussions-as-the-suggestions-backlog">GitHub Discussions as the suggestions backlog</a>.</td>
 <td>The repository&#39;s <code>Application Improvement Suggestions</code> issue</td>
 </tr>
 <tr>
 <td><code>authorities</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e8-human-authorities" target="_blank" rel="noopener noreferrer">E8</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e8-human-authorities" target="_blank" rel="noopener noreferrer">E8</a></td>
 <td><code>workflow_owner</code>, <code>change_acceptor</code>, <code>product_intent_acceptor</code>, and <code>small_correction_classifier</code>, each <code>{role, members}</code>; <code>members</code> is optional</td>
 <td><strong><code>workflow_owner</code>, <code>change_acceptor</code>, and <code>product_intent_acceptor</code> are required.</strong> <code>small_correction_classifier</code> is required when, and allowed only when, small corrections are enabled.</td>
 </tr>
 <tr>
 <td><code>user_facing_inspection</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e9-user-facing-inspection-trigger" target="_blank" rel="noopener noreferrer">E9</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e9-user-facing-inspection-trigger" target="_blank" rel="noopener noreferrer">E9</a></td>
 <td><code>{additional_conditions}</code>: a list of project conditions added to the canonical trigger</td>
 <td>The canonical trigger alone</td>
 </tr>
 <tr>
 <td><code>guidance</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e10-manuals" target="_blank" rel="noopener noreferrer">E10</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e10-manuals" target="_blank" rel="noopener noreferrer">E10</a></td>
 <td><code>{manuals}</code>: a list of <code>{name, version}</code>. A <code>conditional</code> list is refused: conditional stack or provider guidance is not configurable (<a href="https://github.com/bdonaldharris/builder-garage/issues/56#issuecomment-6859392233" target="_blank" rel="noopener noreferrer">#56 decision</a>)</td>
 <td>No manual; conditional guidance applies only under its own condition</td>
 </tr>
 <tr>
 <td><code>release_branch</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e11-release-branch" target="_blank" rel="noopener noreferrer">E11</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e11-release-branch" target="_blank" rel="noopener noreferrer">E11</a></td>
 <td>A branch name, different from the integration branch</td>
 <td>No release branch, so no hotfix path</td>
 </tr>
 <tr>
 <td><code>stacks</code></td>
-<td><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/extension-points.md#e12-stacked-pull-requests" target="_blank" rel="noopener noreferrer">E12</a></td>
+<td><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/extension-points.md#e12-stacked-pull-requests" target="_blank" rel="noopener noreferrer">E12</a></td>
 <td>A list of <code>{registry_issue, state, registry_authorities}</code>; <code>state</code> is <code>active</code>, <code>suspended</code>, or <code>completed</code>, and <code>registry_authorities</code> lists GitHub logins</td>
 <td>Stacking is disabled</td>
 </tr>
@@ -150,15 +150,15 @@
 <td>Agent sessions, or whether agents worked independently</td>
 </tr>
 <tr>
-<td>Each value&#39;s form: branch-name rules, non-empty and unique names, a reviewer name that is not a placeholder (guided setup applies the same rule), issue-reference form, the discovery mode and its triggers, the E4/E8 classifier dependency</td>
+<td>Each value&#39;s form: branch-name rules, non-empty and unique names, a reviewer name that is not a placeholder (guided setup applies the same rule), issue-reference form, the suggestions-backlog Discussions form and its category slugs, the discovery mode and its triggers, the E4/E8 classifier dependency</td>
 <td>Any workflow state. Validation never authorizes work or advances a workflow.</td>
 </tr>
 <tr>
 <td>That each adopted manual is one this <code>garage</code> binary carries (<a href="https://github.com/bdonaldharris/builder-garage/issues/60#issuecomment-6860594142" target="_blank" rel="noopener noreferrer">#60 decision</a>). A known manual at another version is valid; the output reports the version the binary delivers.</td>
-<td>Whether a configured branch or issue exists</td>
+<td>Whether a configured branch, issue, or Discussion category exists, or whether Discussions is enabled</td>
 </tr>
 <tr>
-<td>Tooling values, as described in <a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/tooling-configuration.md" target="_blank" rel="noopener noreferrer">Tooling configuration</a></td>
+<td>Tooling values, as described in <a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/tooling-configuration.md" target="_blank" rel="noopener noreferrer">Tooling configuration</a></td>
 <td></td>
 </tr>
 </tbody></table>
@@ -208,9 +208,10 @@
 <li><code>set automated-reviewer NAME --automated-reviewer-request TEXT</code></li>
 <li><code>set small-corrections enabled --small-correction-classifier ROLE [--small-corrections-without-issue]</code></li>
 <li><code>set discovery triggers --discovery-trigger &quot;NAME|WHEN&quot; ...</code>, where the triggers given replace the configured ones</li>
+<li><code>set suggestions-backlog discussions --suggestions-category &quot;NAME|WHEN&quot; ...</code>, where NAME is a Discussion category&#39;s slug and the categories given replace the configured ones</li>
 <li><code>unset small-corrections small-correction-classifier</code>, which removes several settings together</li>
 </ul>
-<p>Setting <code>discovery</code> to <code>implementer-judgment</code> removes the discovery triggers, and disabling small corrections removes <code>small-corrections-without-issue</code>, because each applies only to the other choice. The change shown before writing lists what is removed. Any other change that would leave the configuration invalid is refused, with the reason; it is never repaired silently.</p>
+<p>Setting <code>discovery</code> to <code>implementer-judgment</code> removes the discovery triggers, setting <code>suggestions-backlog</code> to an issue or <code>none</code> removes the Discussion categories, and disabling small corrections removes <code>small-corrections-without-issue</code>, because each applies only to the other choice. The change shown before writing lists what is removed. Any other change that would leave the configuration invalid is refused, with the reason; it is never repaired silently.</p>
 </li>
 <li><p><strong>Required settings.</strong> <code>discovery</code>, <code>workflow-owner</code>, <code>change-acceptor</code>, and <code>product-intent-acceptor</code> cannot be unset; set a new value instead.</p>
 </li>
@@ -233,6 +234,24 @@
 </li>
 <li><p><strong>Authority.</strong> The commands change only <code>.garage/config.yaml</code>. They never commit, push, or open pull requests, and they authorize nothing. A configured value still changes through the project&#39;s normal review process.</p>
 </li>
+</ul>
+<h2 id="github-discussions-as-the-suggestions-backlog">GitHub Discussions as the suggestions backlog</h2>
+<p>A project may keep its improvement suggestions (E7) in GitHub Discussions instead of one issue (<a href="https://github.com/bdonaldharris/builder-garage/issues/291" target="_blank" rel="noopener noreferrer">#291</a>, <a href="https://github.com/bdonaldharris/builder-garage/issues/289#issuecomment-7475437185" target="_blank" rel="noopener noreferrer">#289 decision</a> D1 and D6):</p>
+<pre><code class="language-yaml">project:
+  suggestions_backlog:
+    destination: discussions
+    categories:
+      - name: ideas
+        applies_when: A suggestion to improve the product&#39;s behavior
+      - name: tooling
+        applies_when: A suggestion about build, test, or workflow tooling
+</code></pre>
+<ul>
+<li><strong>Categories.</strong> Each <code>name</code> is the slug of a Discussion category that already exists in the repository, as it appears in the category&#39;s URL. A person creates categories in the repository&#39;s settings: GitHub&#39;s API cannot create them, and Garage never does. <code>applies_when</code> says when a suggestion belongs in that category.</li>
+<li><strong>Validation is offline.</strong> <code>garage config validate</code> checks the form: the destination, at least one and at most 25 categories, unique single-word slugs, and a non-empty <code>applies_when</code> for each. It does not check that Discussions is enabled in the repository or that a named category exists.</li>
+<li><strong>Minimum <code>garage</code> version.</strong> The Discussions form needs the first <code>garage</code> release after v0.7.0. Decoding is strict, so v0.7.0 and earlier refuse a configuration that uses it: <code>garage config validate</code> fails with <code>cannot unmarshal !!map into string</code> at the line of <code>suggestions_backlog</code>, and every skill stops. The schema version stays 2: <code>&quot;#N&quot;</code>, <code>none</code>, and an omitted key keep their meaning, and every configuration that was valid before remains valid.</li>
+<li><strong>Transition.</strong> Update <code>garage</code> first, then switch an existing configuration with <code>garage config set suggestions-backlog discussions --suggestions-category &quot;NAME|WHEN&quot; ...</code>, with <code>garage web</code>, or by editing the file. Switching back is <code>garage config set suggestions-backlog &quot;#N&quot;</code> or <code>none</code>. Switching moves no existing suggestion: content already in the backlog issue stays there.</li>
+<li><strong>How agents use it.</strong> The canonical skills route each non-blocking observation to a discussion in the best-fitting configured category, after checking for duplicates, and link it from the review record. If the destination is unavailable, they report it and keep the observation in the review record. Agents record suggestions; their dispositions beyond <em>Recorded</em> are the Workflow Owner&#39;s decision. The GitHub calls are in <a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/skills/application-implementation-workflow/references/github-discussions.md" target="_blank" rel="noopener noreferrer">GitHub Discussions operations</a> (<a href="https://github.com/bdonaldharris/builder-garage/issues/292" target="_blank" rel="noopener noreferrer">#292</a>).</li>
 </ul>
 <h2 id="absent-and-invalid-configuration">Absent and invalid configuration</h2>
 <ul>
@@ -269,7 +288,7 @@
 </tbody></table>
 </div>
 <p><code>garage init</code> migrates version 1 to version 2. Any other version is refused. A later incompatible change increments the version and adds an explicit migration.</p>
-<p><strong>Migration promise.</strong> Before 1.0, Garage does not promise stable commands, skill contracts, or configuration semantics. It does promise that every configuration-schema change provides an in-place <code>garage init</code> upgrade path. That path preserves existing human choices, validates the result, and never silently discards configuration (<a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/adr/0002-semantic-versioning.md#4-configuration-migration-is-promised-broad-pre-10-compatibility-is-not" target="_blank" rel="noopener noreferrer">ADR 0002</a>).</p>
+<p><strong>Migration promise.</strong> Before 1.0, Garage does not promise stable commands, skill contracts, or configuration semantics. It does promise that every configuration-schema change provides an in-place <code>garage init</code> upgrade path. That path preserves existing human choices, validates the result, and never silently discards configuration (<a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/adr/0002-semantic-versioning.md#4-configuration-migration-is-promised-broad-pre-10-compatibility-is-not" target="_blank" rel="noopener noreferrer">ADR 0002</a>).</p>
 <h2 id="builder-garages-own-configuration">Builder Garage&#39;s own configuration</h2>
-<p>Builder Garage&#39;s <a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/.garage/config.yaml" target="_blank" rel="noopener noreferrer"><code>.garage/config.yaml</code></a> was first generated by a noninteractive <code>garage init</code>, and is maintained with Garage&#39;s own tools, never by hand. Its <a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/docs/skill-adoption.md#configuration" target="_blank" rel="noopener noreferrer">skill-adoption profile</a> describes how. CI checks only that it is valid. It is single-project evidence of the configuration in use, not proof that it suits other projects.</p>
-</div></article></main><footer><img src="../../assets/logo.png" alt="Builder Garage"><p><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> · © 2026 B Donald Harris<br><a href="../../updates/">Source details</a></p><nav aria-label="Footer"><a href="https://github.com/bdonaldharris/builder-garage" target="_blank" rel="noopener noreferrer">GitHub</a><a href="../../contribute/">Contribute</a><a href="../../privacy/">Privacy</a><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a><a href="https://github.com/bdonaldharris/builder-garage/blob/3d30456944994154cdb848ba2a489321514c212e/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a><a href="../../rss.xml">RSS</a></nav></footer><script src="../../site.js"></script></body></html>
+<p>Builder Garage&#39;s <a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/.garage/config.yaml" target="_blank" rel="noopener noreferrer"><code>.garage/config.yaml</code></a> was first generated by a noninteractive <code>garage init</code>, and is maintained with Garage&#39;s own tools, never by hand. Its <a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/docs/skill-adoption.md#configuration" target="_blank" rel="noopener noreferrer">skill-adoption profile</a> describes how. CI checks only that it is valid. It is single-project evidence of the configuration in use, not proof that it suits other projects.</p>
+</div></article></main><footer><img src="../../assets/logo.png" alt="Builder Garage"><p><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> · © 2026 B Donald Harris<br><a href="../../updates/">Source details</a></p><nav aria-label="Footer"><a href="https://github.com/bdonaldharris/builder-garage" target="_blank" rel="noopener noreferrer">GitHub</a><a href="../../contribute/">Contribute</a><a href="../../privacy/">Privacy</a><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a><a href="https://github.com/bdonaldharris/builder-garage/blob/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a><a href="../../rss.xml">RSS</a></nav></footer><script src="../../site.js"></script></body></html>
