@@ -227,12 +227,12 @@ function artifactDetail(a, depth = '') {
       <section id="cli-panel" role="tabpanel" hidden>
         <p>From a project with valid configuration and declared skill targets, install and verify the complete embedded canonical skill set, together with the manuals the project adopts:</p>
         ${code('garage config validate\ngarage skills install\ngarage skills verify')}
-        <p>The CLI supports user-scope targets for Claude Code, Codex, Copilot CLI, Cursor, and Warp desktop, not individual-skill or project-scope installs. Cursor and Warp desktop use <code>~/.cursor/skills</code> and <code>~/.warp/skills</code> respectively, with no path override. Warp desktop identity is reported as Unverified; the standalone Warp Agent CLI is not a desktop version proxy. Harness path and collision behavior for the original targets was confirmed on macOS; Linux and Windows behavior remains unconfirmed. Existing unmanaged or modified copies at the target require explicit replacement consent and a backup. Identical Garage-managed peer copies can coexist; blocking collisions must be resolved separately and cannot be overridden. See <a href="${depth}learn/skill-installation/">skill installation</a>.</p>
+        <p>The CLI supports user-scope targets for Claude Code, Codex, Copilot CLI, Cursor, and Warp desktop, and the project-scoped Copilot app target at <code>.github/skills</code>. It does not install individual skills. Cursor and Warp desktop use <code>~/.cursor/skills</code> and <code>~/.warp/skills</code> respectively, with no path override. Warp desktop and Copilot app identity are reported as Unverified; the standalone Warp Agent CLI is not a desktop version proxy. Harness path and collision behavior for the original targets was confirmed on macOS; Linux and Windows behavior remains unconfirmed. Existing unmanaged or modified copies at the target require explicit replacement consent and a backup. Identical Garage-managed peer copies can coexist; blocking collisions must be resolved separately and cannot be overridden. See <a href="${depth}learn/skill-installation/">skill installation</a>.</p>
       </section>
     </div>`;
   } else if (isManual) {
     instructions = `<h2>Adopt and deliver this manual</h2>
-      <p>From an initialized project, adopt the manual explicitly, then deliver it at the project's declared user-scope skill targets:</p>
+      <p>From an initialized project, adopt the manual explicitly, then deliver it at the project's declared skill targets:</p>
       ${code(`garage config add manual ${a.name}\ngarage skills install\ngarage skills verify`)}
       <p>The CLI delivers <code>builder-garage-manual-${esc(a.name)}</code> as a skill. Installation alone does not make the guidance apply: the project's configuration must adopt it. Manuals are guidance, not workflow requirements or configuration files. See <a href="${depth}learn/manuals/">how manuals are used</a>.</p>`;
   } else {
@@ -311,10 +311,11 @@ write('download', layout({
       <p><a href="../get-started/#framework">Continue to project setup and source builds →</a></p>
     </section>`
 }));
-const harness = `<table><thead><tr><th>Harness</th><th>CLI-managed user directory</th></tr></thead><tbody>
+const harness = `<table><thead><tr><th>Harness</th><th>CLI-managed directory</th></tr></thead><tbody>
   <tr><th>Claude Code</th><td><code>~/.claude/skills</code></td></tr>
   <tr><th>Codex</th><td><code>~/.codex/skills</code></td></tr>
   <tr><th>Copilot CLI</th><td><code>~/.copilot/skills</code></td></tr>
+  <tr><th>Copilot app</th><td><code>.github/skills</code> (project)</td></tr>
   <tr><th>Cursor</th><td><code>~/.cursor/skills</code></td></tr>
   <tr><th>Warp desktop</th><td><code>~/.warp/skills</code></td></tr>
 </tbody></table>`;
@@ -325,8 +326,9 @@ write('get-started', layout({
       <div class="path-grid">
         <article id="framework"><span class="tag">PATH A</span><h2>Use the framework</h2>
           <h3>Install with npm</h3>${npmInstall}
+          ${brewInstall}
           <h3>Download a prebuilt CLI</h3>${releaseInfo}
-          <p>On macOS and Linux, you can also <a href="../learn/build-from-source/#install-a-release">install a verified release with <code>install.sh</code></a> or use the <a href="../download/">Homebrew cask</a>. macOS also offers signed <code>.pkg</code> installers; Linux offers <code>.deb</code> and <code>.rpm</code> packages.</p>
+          <p>On macOS and Linux, you can also <a href="../learn/build-from-source/#install-a-release">install a verified release with <code>install.sh</code></a>. macOS also offers signed <code>.pkg</code> installers; Linux offers <code>.deb</code> and <code>.rpm</code> packages.</p>
           <h3>Or build from source</h3><p>Install the CLI from the verified source revision:</p>${code(sourceInstall, 'macOS and Linux')}
           <p>${esc(installRequirements)} If <code>~/.local/bin</code> is not on PATH, follow the installer's instructions before continuing.</p>
           ${pathGuidance}
@@ -336,12 +338,12 @@ write('get-started', layout({
           <p>For improvement suggestions, a project can use an issue, choose none, or configure GitHub Discussions categories. Discussions must be enabled and the categories created by a person; <code>garage config validate</code> checks their configuration, not whether they exist or Discussions is enabled. Update to garage v0.8.0 or later before choosing Discussions: older versions cannot read this configuration. <a href="../learn/configuration/#github-discussions-as-the-suggestions-backlog">Configure a suggestions backlog →</a></p>
           <p>Use real authority roles and members, not placeholders such as <code>ROLE</code> or <code>TBD</code>. Existing placeholder authorities fail validation and must be corrected in the configuration file before using <code>garage config set</code> or <code>unset</code>. <code>garage config show</code> displays every setting, including companion settings.</p>
           ${code('garage init\ngarage config validate\ngarage skills install\ngarage skills verify', 'from your project root')}
-          <p class="callout">Declare at least one supported user-scope skill target before installing. Downloading or building the CLI does not install skills; <code>garage skills install</code> separately installs the complete embedded canonical skill set and adopted manuals. Identical Garage-managed peer copies can coexist; modified, different-revision, or unmanaged peer copies remain blocking collisions and must be resolved before retrying. Installation never invokes an agent or advances a workflow.</p>
+          <p class="callout">Declare at least one supported skill target before installing. Downloading or building the CLI does not install skills; <code>garage skills install</code> separately installs the complete embedded canonical skill set and adopted manuals. Identical Garage-managed peer copies can coexist; modified, different-revision, or unmanaged peer copies remain blocking collisions and must be resolved before retrying. Installation never invokes an agent or advances a workflow.</p>
         </article>
         <article id="artifacts"><span class="tag">PATH B</span><h2>Use individual artifacts</h2>
           <p>Download a skill ZIP or manual Markdown file from the Library. Preserve each skill's directory structure and follow your harness's skill-location rules.</p>
           ${harness}
-          <p>These are the CLI's default user-scope paths. It also honors <code>CLAUDE_CONFIG_DIR</code>, <code>CODEX_HOME</code>, and <code>COPILOT_HOME</code>; Cursor and Warp desktop have no path override. Project-scope installs are not supported by the CLI. Path and collision behavior for the original targets was confirmed on macOS; Linux and Windows behavior remains unconfirmed. Warp desktop is supported on macOS, Linux, and Windows, but its desktop identity is reported as Unverified because there is no stable cross-platform probe; the standalone Warp Agent CLI is not used as a proxy.</p>
+          <p>These are the CLI's default paths. Copilot app is project-scoped; the other targets are user-scoped. The CLI also honors <code>CLAUDE_CONFIG_DIR</code>, <code>CODEX_HOME</code>, and <code>COPILOT_HOME</code>; Cursor and Warp desktop have no path override, nor does Copilot app. Path and collision behavior for the original targets was confirmed on macOS; Linux and Windows behavior remains unconfirmed. Warp desktop is supported on macOS, Linux, and Windows, but its desktop identity is reported as Unverified because there is no stable cross-platform probe; the standalone Warp Agent CLI is not used as a proxy. Copilot app identity is also reported as Unverified.</p>
           <p><a class="button" href="../library/">Browse the Library</a></p>
           <p class="callout">Hand-placed skills are unmanaged, not standalone executables. Canonical skills use <code>garage config validate</code> when resolving project choices, so those steps still require the CLI on PATH and valid configuration. Manuals apply only when the project adopts them. Read <a href="../learn/configuration/#how-the-skills-read-the-configuration">the configuration contract</a> before use.</p>
         </article>

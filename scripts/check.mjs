@@ -83,6 +83,8 @@ assert.doesNotMatch(library, /class="(?:artifact|detail-panel|detail-placeholder
 const gettingStarted = readFileSync(resolve(dist, 'get-started/index.html'), 'utf8');
 assert.ok(!gettingStarted.includes('Verified against'));
 assert.ok(gettingStarted.includes('~/.cursor/skills') && gettingStarted.includes('~/.warp/skills') && gettingStarted.includes('Cursor and Warp desktop have no path override'), 'Getting Started documents Cursor and Warp target paths');
+assert.ok(gettingStarted.includes('<th>Copilot app</th><td><code>.github/skills</code> (project)') && gettingStarted.includes('Copilot app is project-scoped'), 'Getting Started documents the Copilot app target');
+assert.ok(gettingStarted.includes('brew tap bdonaldharris/tap') && gettingStarted.includes('brew trust --tap bdonaldharris/tap') && gettingStarted.includes('brew install --cask bdonaldharris/tap/garage') && gettingStarted.includes('#homebrew-macos-and-linux'), 'Getting Started provides Homebrew installation instructions');
 assert.ok(gettingStarted.includes('Warp desktop identity is reported as Unverified') || gettingStarted.includes('its desktop identity is reported as Unverified'), 'Getting Started explains Warp desktop identity limits');
 assert.ok(gettingStarted.includes('Identical Garage-managed peer copies can coexist') && gettingStarted.includes('unmanaged peer copies remain blocking collisions'), 'Getting Started distinguishes coexistence from blocking collisions');
 assert.ok(gettingStarted.includes('Existing placeholder authorities fail validation') && gettingStarted.includes('including companion settings'), 'Getting Started describes configuration changes');
