@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { frameworkSource } from './source.mjs';
 import { loadRelease } from './release.mjs';
+import { loadHistory, splitNotes } from './history.mjs';
 
 const dist = resolve('dist');
 const vercel = JSON.parse(readFileSync(resolve('vercel.json'), 'utf8'));
@@ -72,6 +73,12 @@ for (const [path, html] of pages) {
 const home = readFileSync(resolve(dist, 'index.html'), 'utf8');
 assert.match(home, /<video\b[^>]*\bcontrols\b[^>]*>[\s\S]*?<source src="assets\/builder-garage-full\.mp4" type="video\/mp4">[\s\S]*?<\/video>/, 'Homepage provides video playback controls');
 assert.ok(existsSync(resolve(dist, 'assets/builder-garage-full.mp4')), 'Homepage video is included in build output');
+const heroVideo = home.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0].match(/<video\b[^>]*>/)?.[0];
+assert.ok(heroVideo?.includes('preload="none"') && !heroVideo.includes('autoplay'), 'Hero video waits for the visitor before loading or playing');
+const poster = heroVideo.match(/poster="([^"]+)"/)?.[1];
+assert.ok(poster && existsSync(resolve(dist, poster)), 'Hero video poster is included in build output');
+assert.equal([...home.matchAll(/<video\b/g)].length, 1, 'Homepage has one video');
+assert.ok(!home.includes('npm install'), 'Installation lives on Getting Started, not the homepage');
 assert.doesNotMatch(home, /\bfoundation stage\b/i, 'Homepage omits the Foundation stage badge');
 const homeResources = home.match(/<ul class="resources">[\s\S]*?<\/ul>/)?.[0];
 assert.ok(home.includes('<h2>Resources</h2>') && homeResources, 'Homepage has a Resources section');
@@ -84,6 +91,12 @@ assert.ok(!library.includes('Generated from Builder Garage') && !library.include
 assert.doesNotMatch(library, /class="(?:artifact|detail-panel|detail-placeholder)\b|class="resource-row selected"/, 'The Library has no inline details or preselected resource');
 const gettingStarted = readFileSync(resolve(dist, 'get-started/index.html'), 'utf8');
 assert.ok(!gettingStarted.includes('Verified against'));
+for (const path of ['framework', 'artifacts']) {
+  assert.ok(gettingStarted.includes(`class="bay" href="#${path}"`) && gettingStarted.includes(`<section class="bay-floor" id="${path}"`), `Getting Started offers the ${path} path without JavaScript`);
+}
+for (const artifact of catalog.artifacts.filter(a => a.type !== 'cli')) {
+  assert.ok(gettingStarted.includes(`href="..${artifact.url}"`), `Getting Started links to ${artifact.name}`);
+}
 assert.ok(gettingStarted.includes('~/.cursor/skills') && gettingStarted.includes('~/.warp/skills') && gettingStarted.includes('Cursor and Warp desktop have no path override'), 'Getting Started documents Cursor and Warp target paths');
 assert.ok(gettingStarted.includes('<th>Copilot app</th><td><code>.github/skills</code> (project)') && gettingStarted.includes('Copilot app is project-scoped'), 'Getting Started documents the Copilot app target');
 assert.ok(gettingStarted.includes('brew tap bdonaldharris/tap') && gettingStarted.includes('brew trust --tap bdonaldharris/tap') && gettingStarted.includes('brew install --cask bdonaldharris/tap/garage') && gettingStarted.includes('#homebrew-macos-and-linux'), 'Getting Started provides Homebrew installation instructions');
@@ -93,6 +106,10 @@ assert.ok(gettingStarted.includes('Existing placeholder authorities fail validat
 assert.ok(gettingStarted.includes('an issue, choose none, or configure GitHub Discussions categories') && gettingStarted.includes('v0.8.0 or later'), 'Getting Started explains the optional Discussions destination and minimum version');
 assert.ok(gettingStarted.includes('not whether they exist or Discussions is enabled') && gettingStarted.includes('../learn/configuration/#github-discussions-as-the-suggestions-backlog'), 'Getting Started describes offline validation and links to setup');
 const learn = readFileSync(resolve(dist, 'learn/index.html'), 'utf8');
+for (const guide of catalog.guides) {
+  assert.ok(learn.includes(`href="..${guide.url}"`) || learn.includes(`href="${guide.url.replace('/learn/', '')}"`), `Learn lists ${guide.url}`);
+}
+assert.ok([...learn.matchAll(/<nav class="board"[\s\S]*?<\/nav>/g)][0][0].match(/href="#/g).length === [...learn.matchAll(/<section class="course" id=/g)].length, 'The Learn schedule links to every course');
 assert.ok(!learn.includes('<small>'), 'Guide listings omit repository paths and redundant labels');
 for (const guide of catalog.guides) {
   const html = readFileSync(resolve(dist, '.' + guide.url, 'index.html'), 'utf8');
@@ -102,13 +119,39 @@ for (const guide of catalog.guides) {
   assert.ok(header.includes(`${repo}/blob/${sha}/${guide.path}`), `Guide keeps pinned source link: ${guide.title}`);
 }
 const updates = readFileSync(resolve(dist, 'updates/index.html'), 'utf8');
-assert.ok(updates.includes(`${catalog.version} · ${sha.slice(0, 7)}`), 'Updates retains snapshot provenance');
+assert.ok(updates.includes(`${catalog.version} · ${sha.slice(0, 7)}`) && updates.includes('<div id="source">'), 'Shop Log retains snapshot provenance');
+const history = loadHistory();
+const latest = loadRelease().version;
+for (const [index, item] of history.releases.entries()) {
+  const page = readFileSync(resolve(dist, 'updates', item.version, 'index.html'), 'utf8');
+  assert.ok(updates.includes(`id="${item.version}"`) && updates.includes(`href="${item.version}/"`), `Shop Log lists and links ${item.version}`);
+  assert.ok(page.includes(item.url) && page.includes(item.published_at), `Release page cites its published record: ${item.version}`);
+  assert.equal(page.includes('Latest release'), item.version === latest, `Only the latest release is marked latest: ${item.version}`);
+  for (const { heading } of splitNotes(item.notes).reference) assert.ok(page.includes(`>${heading}</h2>`), `Release page keeps ${heading}: ${item.version}`);
+  if (index > 1) assert.ok(updates.indexOf(`id="${item.version}"`) > updates.indexOf(`id="${history.releases[index - 1].version}"`), 'Shop Log runs newest first');
+}
+assert.equal(updates.includes('entry isn’t here yet'), !history.releases.some(item => item.version === latest), 'Shop Log says when it is behind the latest release');
+const feed = readFileSync(resolve(dist, 'rss.xml'), 'utf8');
+assert.ok(feed.includes(`<guid>${sha}</guid>`), 'RSS keeps the website source item');
+const feedReleases = [...feed.matchAll(/<guid>https:\/\/buildergarage\.app\/updates\/(v[^/]+)\/<\/guid><pubDate>([^<]+)</g)];
+assert.ok(feedReleases.length && feedReleases.length <= 20, 'RSS lists a bounded number of releases');
+for (const [, tag, date] of feedReleases) {
+  const item = history.releases.find(release => release.version === tag);
+  assert.ok(item && Date.parse(date) === Math.floor(Date.parse(item.published_at) / 1000) * 1000, `RSS release matches its published record: ${tag}`);
+}
+assert.ok(!feedReleases.some(([, tag]) => tag === 'v0.8.1'), 'RSS does not send older releases to subscribers');
+assert.ok(!readFileSync(resolve(dist, 'site.js'), 'utf8').includes('fetch('), 'The site makes no runtime requests for release data');
+for (const [path, html] of pages) assert.ok(/<a [^>]*href="[^"]*updates\/">Shop Log<\/a>/.test(html), `Primary navigation links to the Shop Log: ${path}`);
 const cliDetail = readFileSync(resolve(dist, 'library/cli/garage/index.html'), 'utf8');
-for (const [label, html] of [['Home', home], ['Getting Started', gettingStarted], ['CLI detail', cliDetail]]) {
+for (const [label, html] of [['Getting Started', gettingStarted], ['CLI detail', cliDetail]]) {
   assert.ok(html.includes('<pre>npm install -g @buildergarage/garage</pre>') && html.includes('Node.js 20 or later'), `Copyable npm install guidance is present on ${label}`);
 }
 assert.ok(gettingStarted.includes(`git checkout ${sha}`) && cliDetail.includes(`git checkout ${sha}`), 'Source build commands retain the exact revision');
 const howItWorks = readFileSync(resolve(dist, 'how-it-works/index.html'), 'utf8');
+for (const id of ['workbench', 'crew', 'manuals', 'inspection', 'shipping', 'stage-discover', 'stage-ready', 'stage-implement', 'stage-inspect', 'stage-correct', 'stage-pause', 'stage-ship']) {
+  assert.match(howItWorks, new RegExp(`<li class="(?:station|stage)" id="${id}"(?![^>]*\\bhidden)`), `How It Works explains ${id} without JavaScript`);
+}
+assert.ok(howItWorks.includes('it does not orchestrate it'), 'How It Works separates guidance from orchestration');
 assert.ok(home.includes('href="garage-in-action/"') && howItWorks.includes('href="../garage-in-action/"'), 'Home and How It Works link to the walkthrough');
 assert.ok(howItWorks.includes('reviewer, and knowledge'), 'How It Works includes the knowledge Technician');
 assert.ok(howItWorks.includes('agents following the canonical skills use authenticated') && howItWorks.includes('The CLI configures the destination but does not post suggestions or run the workflow'), 'How It Works distinguishes agent and CLI responsibilities');
@@ -193,6 +236,9 @@ const sourceSkills = readdirSync(resolve(source, 'skills')).filter(name => exist
 const sourceManuals = readdirSync(resolve(source, 'manuals')).filter(name => name.endsWith('.md') && name !== 'README.md');
 assert.equal(catalog.artifacts.filter(a => a.type === 'skills').length, sourceSkills.length);
 assert.equal(catalog.artifacts.filter(a => a.type === 'manuals').length, sourceManuals.length);
+for (const artifact of catalog.artifacts.filter(a => a.type !== 'cli')) {
+  assert.ok(library.includes(`href="../downloads/${artifact.name}.${artifact.type === 'skills' ? 'zip' : 'md'}" download`), `The Library offers a direct download: ${artifact.name}`);
+}
 const resourceLinks = new Set([...library.matchAll(/<a class="resource-row"[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href));
 assert.equal(resourceLinks.size, catalog.artifacts.length, 'The Library links to a detail page for each resource');
 for (const artifact of catalog.artifacts) {

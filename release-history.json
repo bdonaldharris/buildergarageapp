@@ -1,0 +1,548 @@
+{
+  "schema": 1,
+  "repository": "bdonaldharris/builder-garage",
+  "releases": [
+    {
+      "version": "v0.9.0",
+      "title": "garage v0.9.0",
+      "published_at": "2026-12-17T21:09:44Z",
+      "prerelease": false,
+      "revision": "59503800285cf5b4e352f68455c925677aa46f5b",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.9.0",
+      "changes": {
+        "since": "v0.8.1",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 348,
+            "title": "feat: add GitHub Discussions lifecycle guidance for suggestion dispositions (#347)"
+          },
+          {
+            "number": 355,
+            "title": "feat: support GitHub Copilot app skills"
+          }
+        ]
+      },
+      "notes_sha256": "c16df9172bcd4f44de461a2a10d4817184474bc294bd5c96ae5b7b7e8aca325b",
+      "notes": "`garage` v0.9.0 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are signed with the Developer ID Application identity `Developer ID Application: BRIAN DONALD HARRIS (38397A2FG6)`, with the hardened runtime and a secure timestamp, and notarized by Apple. A bare executable cannot be stapled, so Gatekeeper confirms the notarization with Apple when it checks a quarantined copy. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.9.0/docs/release-verification.md#macos-signature-and-notarization) shows how to check the signature.\n- **Windows:** the executables are not yet Authenticode-signed ([#122](https://github.com/bdonaldharris/builder-garage/issues/122)). You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. The macOS signature adds Apple's publisher trust; on Windows, nothing replaces your operating system's publisher trust yet.\n\nDownload, verify, and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.9.0/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.9.0-1.aarch64.rpm`\n- `garage-0.9.0-1.x86_64.rpm`\n- `garage_0.9.0_linux_amd64.deb`\n- `garage_0.9.0_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.9.0/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.9.0_linux_amd64.deb` or `sudo dnf install ./garage-0.9.0-1.x86_64.rpm`.\n\n## macOS installer packages\n\nThe architecture-specific flat installers are signed with the Developer ID Installer identity for Team ID `38397A2FG6`, notarized by Apple, and stapled. They install only Builder Garage's versioned package payload under `/usr/local/lib/buildergarage/` and the controlled `/usr/local/bin/garage` symlink. They refuse to overwrite a command owned by another installation method.\n\n- `garage_0.9.0_darwin_amd64.pkg`\n- `garage_0.9.0_darwin_arm64.pkg`\n\nVerify the package against the signed checksum manifest before installation. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.9.0/docs/release-verification.md#macos-installer-packages) documents installation, switching methods, and the package-owned uninstall procedure.\n\n## Provenance\n\n- **Release tag:** `v0.9.0`\n- **Tagged commit:** [`59503800285cf5b4e352f68455c925677aa46f5b`](https://github.com/bdonaldharris/builder-garage/commit/59503800285cf5b4e352f68455c925677aa46f5b)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `59503800285cf5b4e352f68455c925677aa46f5b` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `5950380`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.9.0`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.9.0/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.9.0_checksums.txt \\\n  --bundle garage_0.9.0_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.9.0 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.8.1",
+      "title": "garage v0.8.1",
+      "published_at": "2026-12-08T00:48:08Z",
+      "prerelease": false,
+      "revision": "4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.8.1",
+      "changes": {
+        "since": "v0.8.0",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 301,
+            "title": "feat: adopt GitHub Discussions as the E7 suggestions backlog (#299)"
+          }
+        ]
+      },
+      "notes_sha256": "c30ebdf6262f7ae728752e67e85fd38c81c1c45b9b6dd35b7873d0fe145897d8",
+      "notes": "`garage` v0.8.1 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are signed with the Developer ID Application identity `Developer ID Application: BRIAN DONALD HARRIS (38397A2FG6)`, with the hardened runtime and a secure timestamp, and notarized by Apple. A bare executable cannot be stapled, so Gatekeeper confirms the notarization with Apple when it checks a quarantined copy. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.1/docs/release-verification.md#macos-signature-and-notarization) shows how to check the signature.\n- **Windows:** the executables are not yet Authenticode-signed ([#122](https://github.com/bdonaldharris/builder-garage/issues/122)). You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. The macOS signature adds Apple's publisher trust; on Windows, nothing replaces your operating system's publisher trust yet.\n\nDownload, verify, and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.1/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.8.1-1.aarch64.rpm`\n- `garage-0.8.1-1.x86_64.rpm`\n- `garage_0.8.1_linux_amd64.deb`\n- `garage_0.8.1_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.1/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.8.1_linux_amd64.deb` or `sudo dnf install ./garage-0.8.1-1.x86_64.rpm`.\n\n## macOS installer packages\n\nThe architecture-specific flat installers are signed with the Developer ID Installer identity for Team ID `38397A2FG6`, notarized by Apple, and stapled. They install only Builder Garage's versioned package payload under `/usr/local/lib/buildergarage/` and the controlled `/usr/local/bin/garage` symlink. They refuse to overwrite a command owned by another installation method.\n\n- `garage_0.8.1_darwin_amd64.pkg`\n- `garage_0.8.1_darwin_arm64.pkg`\n\nVerify the package against the signed checksum manifest before installation. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.1/docs/release-verification.md#macos-installer-packages) documents installation, switching methods, and the package-owned uninstall procedure.\n\n## Provenance\n\n- **Release tag:** `v0.8.1`\n- **Tagged commit:** [`4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b`](https://github.com/bdonaldharris/builder-garage/commit/4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `4bb18c1bbadcd0bca1c5d7c363b59851c8d1445b` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `4bb18c1`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.8.1`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.1/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.8.1_checksums.txt \\\n  --bundle garage_0.8.1_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.8.1 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.8.0",
+      "title": "garage v0.8.0",
+      "published_at": "2026-12-07T16:53:22Z",
+      "prerelease": false,
+      "revision": "73176a876a640d980babe03444e829c4b8957ab1",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.8.0",
+      "changes": {
+        "since": "v0.7.0",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 287,
+            "title": "chore: ignore local Node tooling artifacts"
+          },
+          {
+            "number": 293,
+            "title": "feat: support GitHub Discussions as an E7 suggestions destination (#291)"
+          },
+          {
+            "number": 294,
+            "title": "feat: route E7 suggestions to GitHub Discussions in the skills (#292)"
+          }
+        ]
+      },
+      "notes_sha256": "734e404d2d982d8d8e4189826cf0890030263b93f56e4bf2f46fd30ad2cbee25",
+      "notes": "`garage` v0.8.0 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## What's new in v0.8.0\n**GitHub Discussions as a suggestions backlog (E7).** A project can now route non-blocking review observations to GitHub Discussions categories it has already created, instead of a single backlog issue ([#291](https://github.com/bdonaldharris/builder-garage/issues/291), [#292](https://github.com/bdonaldharris/builder-garage/issues/292)).\n- **Configuration:** `suggestions_backlog: {destination: discussions, categories: [{name, applies_when}]}`, where each `name` is an existing category's slug. Supported in `garage init` (flags and guided setup), `garage config` (`set suggestions-backlog discussions --suggestions-category \"NAME|WHEN\"`, and the `suggestions-category` list), `config show`, `config validate`, and the `garage web` dashboard.\n- **Skills:** the implementation, review, and PR-review skills check availability read-only, choose a configured category, search for duplicates and related topics, create a discussion or comment on a related one in a configured category, read the entry back, and link it from the review record. A failure is reported and the observation stays in the record's follow-up section; it never blocks the workflow.\n- **Dispositions** (every backlog form): *Recorded*, *Promoted*, *Deferred*, *Declined*, *Resolved*, *Superseded*. Agents record *Recorded*; every other disposition is the Workflow Owner's. Labels and close reasons only reflect a disposition.\n- **Issue authoring:** a promoted suggestion's discussion, comment, or reply URL is accepted as source evidence, with references in both directions.\n- A `gh api` recipe, `references/github-discussions.md`, ships with each skill that uses it.\n\n## Compatibility\n- Configuration schema version stays **2**; the extension-point registry is **version 5**. Existing `\"#N\"`, `none`, and omitted backlogs keep their meaning, and every previously valid configuration stays valid.\n- **Minimum version:** a configuration that uses the Discussions form needs `garage` v0.8.0 or later wherever it is read. v0.7.0 and earlier refuse it (`cannot unmarshal !!map into string`), and every skill stops.\n\n## Before using Discussions\n- Enable Discussions and create the categories in the repository's settings. Garage never creates or checks categories; validation is offline.\n- Agents need `gh` authenticated with Discussions read and write: `public_repo` or `repo` for a classic token, or Discussions read and write plus Metadata and Issues read for a fine-grained one.\n- After upgrading, run `garage skills install` so the skills and the recipe are current.\n\n## Known limitations\n- The Discussions routing has been verified end to end with Claude Code only. Codex, Copilot CLI, Cursor, and Warp Desktop have not yet been verified running the recipe's `gh api graphql` calls.\n- GitHub's discussion search returns only results containing every term; the skills search with short queries and variants, but a duplicate can still be missed.\n- Builder Garage's own suggestions backlog remains issue #24.\n\n## Platform trust\n\n- **macOS:** the executables are signed with the Developer ID Application identity `Developer ID Application: BRIAN DONALD HARRIS (38397A2FG6)`, with the hardened runtime and a secure timestamp, and notarized by Apple. A bare executable cannot be stapled, so Gatekeeper confirms the notarization with Apple when it checks a quarantined copy. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.0/docs/release-verification.md#macos-signature-and-notarization) shows how to check the signature.\n- **Windows:** the executables are not yet Authenticode-signed ([#122](https://github.com/bdonaldharris/builder-garage/issues/122)). You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. The macOS signature adds Apple's publisher trust; on Windows, nothing replaces your operating system's publisher trust yet.\n\nDownload, verify, and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.0/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.8.0-1.aarch64.rpm`\n- `garage-0.8.0-1.x86_64.rpm`\n- `garage_0.8.0_linux_amd64.deb`\n- `garage_0.8.0_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.0/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.8.0_linux_amd64.deb` or `sudo dnf install ./garage-0.8.0-1.x86_64.rpm`.\n\n## macOS installer packages\n\nThe architecture-specific flat installers are signed with the Developer ID Installer identity for Team ID `38397A2FG6`, notarized by Apple, and stapled. They install only Builder Garage's versioned package payload under `/usr/local/lib/buildergarage/` and the controlled `/usr/local/bin/garage` symlink. They refuse to overwrite a command owned by another installation method.\n\n- `garage_0.8.0_darwin_amd64.pkg`\n- `garage_0.8.0_darwin_arm64.pkg`\n\nVerify the package against the signed checksum manifest before installation. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.0/docs/release-verification.md#macos-installer-packages) documents installation, switching methods, and the package-owned uninstall procedure.\n\n## Provenance\n\n- **Release tag:** `v0.8.0`\n- **Tagged commit:** [`73176a876a640d980babe03444e829c4b8957ab1`](https://github.com/bdonaldharris/builder-garage/commit/73176a876a640d980babe03444e829c4b8957ab1)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `73176a876a640d980babe03444e829c4b8957ab1` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `73176a8`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.8.0`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.8.0/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.8.0_checksums.txt \\\n  --bundle garage_0.8.0_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.8.0 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.7.0",
+      "title": "garage v0.7.0",
+      "published_at": "2026-12-07T04:21:50Z",
+      "prerelease": false,
+      "revision": "3d30456944994154cdb848ba2a489321514c212e",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.7.0",
+      "changes": {
+        "since": "v0.6.0",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 266,
+            "title": "Mark stack-224 completed in project configuration (#224)"
+          },
+          {
+            "number": 271,
+            "title": "fix: reject placeholder authority values in every configuration path"
+          },
+          {
+            "number": 272,
+            "title": "feat: detect and surface PATH-shadow conflicts in install.sh (#267)"
+          },
+          {
+            "number": 277,
+            "title": "docs: finalize #267 dogfooding guidance"
+          },
+          {
+            "number": 279,
+            "title": "feat: support Warp desktop skills"
+          },
+          {
+            "number": 280,
+            "title": "fix: show every setting in garage config show, including companion settings (#83)"
+          },
+          {
+            "number": 282,
+            "title": "fix: let supported harnesses coexist in garage skills install (#281)"
+          },
+          {
+            "number": 284,
+            "title": "docs: document warp-desktop skill-install target in tooling-configuration (#283)"
+          }
+        ]
+      },
+      "notes_sha256": "5978a528a5cfafb537eb22692aeb0fc0cfeda29f23f6bfba09c414f78289bd58",
+      "notes": "`garage` v0.7.0 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are signed with the Developer ID Application identity `Developer ID Application: BRIAN DONALD HARRIS (38397A2FG6)`, with the hardened runtime and a secure timestamp, and notarized by Apple. A bare executable cannot be stapled, so Gatekeeper confirms the notarization with Apple when it checks a quarantined copy. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.7.0/docs/release-verification.md#macos-signature-and-notarization) shows how to check the signature.\n- **Windows:** the executables are not yet Authenticode-signed ([#122](https://github.com/bdonaldharris/builder-garage/issues/122)). You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. The macOS signature adds Apple's publisher trust; on Windows, nothing replaces your operating system's publisher trust yet.\n\nDownload, verify, and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.7.0/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.7.0-1.aarch64.rpm`\n- `garage-0.7.0-1.x86_64.rpm`\n- `garage_0.7.0_linux_amd64.deb`\n- `garage_0.7.0_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.7.0/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.7.0_linux_amd64.deb` or `sudo dnf install ./garage-0.7.0-1.x86_64.rpm`.\n\n## macOS installer packages\n\nThe architecture-specific flat installers are signed with the Developer ID Installer identity for Team ID `38397A2FG6`, notarized by Apple, and stapled. They install only Builder Garage's versioned package payload under `/usr/local/lib/buildergarage/` and the controlled `/usr/local/bin/garage` symlink. They refuse to overwrite a command owned by another installation method.\n\n- `garage_0.7.0_darwin_amd64.pkg`\n- `garage_0.7.0_darwin_arm64.pkg`\n\nVerify the package against the signed checksum manifest before installation. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.7.0/docs/release-verification.md#macos-installer-packages) documents installation, switching methods, and the package-owned uninstall procedure.\n\n## Provenance\n\n- **Release tag:** `v0.7.0`\n- **Tagged commit:** [`3d30456944994154cdb848ba2a489321514c212e`](https://github.com/bdonaldharris/builder-garage/commit/3d30456944994154cdb848ba2a489321514c212e)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `3d30456944994154cdb848ba2a489321514c212e` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `3d30456`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.7.0`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.7.0/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.7.0_checksums.txt \\\n  --bundle garage_0.7.0_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.7.0 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.6.0",
+      "title": "garage v0.6.0",
+      "published_at": "2026-12-02T15:32:14Z",
+      "prerelease": false,
+      "revision": "a4f19e0fbdfcfaad2dc3f0ff45d51fd0fa4b337d",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.6.0",
+      "changes": {
+        "since": "v0.5.2",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 222,
+            "title": "Reconcile release and distribution docs with the #120 scope decision and published releases"
+          },
+          {
+            "number": 225,
+            "title": "Generalize stacked pull requests as an optional, configured capability (E12)"
+          },
+          {
+            "number": 227,
+            "title": "docs: add the provisional JavaScript engineering manual"
+          },
+          {
+            "number": 228,
+            "title": "Add FastAPI engineering manual"
+          },
+          {
+            "number": 229,
+            "title": "docs: add the provisional ASP.NET Core engineering manual"
+          },
+          {
+            "number": 230,
+            "title": "fix: report trusted stack destinations before PR creation"
+          },
+          {
+            "number": 231,
+            "title": "chore: activate manual stack #224"
+          },
+          {
+            "number": 232,
+            "title": "Add TypeScript engineering manual"
+          },
+          {
+            "number": 233,
+            "title": "Add React engineering manual"
+          },
+          {
+            "number": 235,
+            "title": "Add Next.js engineering manual"
+          },
+          {
+            "number": 239,
+            "title": "Codify correction-loop investigation discipline (#205 Phase 1)"
+          },
+          {
+            "number": 240,
+            "title": "Add Implementation Knowledge skill and shared evidence grounding (#238)"
+          },
+          {
+            "number": 241,
+            "title": "Surface documentation impact in readiness, handoffs, discovery, and issue templates (#237)"
+          },
+          {
+            "number": 245,
+            "title": "Document Builder Garage support per operating environment"
+          },
+          {
+            "number": 246,
+            "title": "Check the record location before record-producing skills start work"
+          },
+          {
+            "number": 247,
+            "title": "Refuse unsupported origin hosts in `garage status` before running gh"
+          },
+          {
+            "number": 250,
+            "title": "Correct operating-environments and README wording after #242–#244"
+          },
+          {
+            "number": 252,
+            "title": "Show configuration errors and the serving Garage build in the dashboard"
+          },
+          {
+            "number": 256,
+            "title": "Align workflow stages across dashboard activity rows"
+          },
+          {
+            "number": 258,
+            "title": "feat: change project configuration from garage web"
+          },
+          {
+            "number": 259,
+            "title": "feat: dedicated configuration view in garage web"
+          },
+          {
+            "number": 261,
+            "title": "test: validate Builder Garage's own configuration instead of its generating command"
+          },
+          {
+            "number": 264,
+            "title": "Recognize structured maintainer acceptance in garage status"
+          }
+        ]
+      },
+      "notes_sha256": "1978a3018a1e3556df48c2f66700221f5d43cd95b73f7adc67790ce999f01cb6",
+      "notes": "`garage` v0.6.0 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are signed with the Developer ID Application identity `Developer ID Application: BRIAN DONALD HARRIS (38397A2FG6)`, with the hardened runtime and a secure timestamp, and notarized by Apple. A bare executable cannot be stapled, so Gatekeeper confirms the notarization with Apple when it checks a quarantined copy. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.6.0/docs/release-verification.md#macos-signature-and-notarization) shows how to check the signature.\n- **Windows:** the executables are not yet Authenticode-signed ([#122](https://github.com/bdonaldharris/builder-garage/issues/122)). You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. The macOS signature adds Apple's publisher trust; on Windows, nothing replaces your operating system's publisher trust yet.\n\nDownload, verify, and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.6.0/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.6.0-1.aarch64.rpm`\n- `garage-0.6.0-1.x86_64.rpm`\n- `garage_0.6.0_linux_amd64.deb`\n- `garage_0.6.0_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.6.0/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.6.0_linux_amd64.deb` or `sudo dnf install ./garage-0.6.0-1.x86_64.rpm`.\n\n## macOS installer packages\n\nThe architecture-specific flat installers are signed with the Developer ID Installer identity for Team ID `38397A2FG6`, notarized by Apple, and stapled. They install only Builder Garage's versioned package payload under `/usr/local/lib/buildergarage/` and the controlled `/usr/local/bin/garage` symlink. They refuse to overwrite a command owned by another installation method.\n\n- `garage_0.6.0_darwin_amd64.pkg`\n- `garage_0.6.0_darwin_arm64.pkg`\n\nVerify the package against the signed checksum manifest before installation. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.6.0/docs/release-verification.md#macos-installer-packages) documents installation, switching methods, and the package-owned uninstall procedure.\n\n## Provenance\n\n- **Release tag:** `v0.6.0`\n- **Tagged commit:** [`a4f19e0fbdfcfaad2dc3f0ff45d51fd0fa4b337d`](https://github.com/bdonaldharris/builder-garage/commit/a4f19e0fbdfcfaad2dc3f0ff45d51fd0fa4b337d)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `a4f19e0fbdfcfaad2dc3f0ff45d51fd0fa4b337d` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `a4f19e0`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.6.0`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.6.0/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.6.0_checksums.txt \\\n  --bundle garage_0.6.0_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.6.0 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.5.2",
+      "title": "garage v0.5.2",
+      "published_at": "2026-11-30T01:06:23Z",
+      "prerelease": false,
+      "revision": "1e93bc7a678e6020149a4746c7eb8229989809f1",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.5.2",
+      "changes": {
+        "since": "v0.5.1",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 187,
+            "title": "fix: pass npm platform package names to the wait step separately"
+          },
+          {
+            "number": 193,
+            "title": "fix: close release-tooling coverage and documentation gaps"
+          },
+          {
+            "number": 194,
+            "title": "docs: remind promotion mergers to record steps 4 and 5 first"
+          },
+          {
+            "number": 195,
+            "title": "Add macOS Homebrew support"
+          },
+          {
+            "number": 203,
+            "title": "Codify scoped GitLab stacked-PR controls and protected maintenance"
+          },
+          {
+            "number": 207,
+            "title": "Fix incremental GitLab stack registry bootstrap"
+          }
+        ]
+      },
+      "notes_sha256": "f040bea9c14dabefacdfd51eedb62256fdd3e9393916e1dc30179ab21f142add",
+      "notes": "`garage` v0.5.2 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are signed with the Developer ID Application identity `Developer ID Application: BRIAN DONALD HARRIS (38397A2FG6)`, with the hardened runtime and a secure timestamp, and notarized by Apple. A bare executable cannot be stapled, so Gatekeeper confirms the notarization with Apple when it checks a quarantined copy. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.2/docs/release-verification.md#macos-signature-and-notarization) shows how to check the signature.\n- **Windows:** the executables are not yet Authenticode-signed ([#122](https://github.com/bdonaldharris/builder-garage/issues/122)). You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. The macOS signature adds Apple's publisher trust; on Windows, nothing replaces your operating system's publisher trust yet.\n\nDownload, verify, and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.2/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.5.2-1.aarch64.rpm`\n- `garage-0.5.2-1.x86_64.rpm`\n- `garage_0.5.2_linux_amd64.deb`\n- `garage_0.5.2_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.2/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.5.2_linux_amd64.deb` or `sudo dnf install ./garage-0.5.2-1.x86_64.rpm`.\n\n## macOS installer packages\n\nThe architecture-specific flat installers are signed with the Developer ID Installer identity for Team ID `38397A2FG6`, notarized by Apple, and stapled. They install only Builder Garage's versioned package payload under `/usr/local/lib/buildergarage/` and the controlled `/usr/local/bin/garage` symlink. They refuse to overwrite a command owned by another installation method.\n\n- `garage_0.5.2_darwin_amd64.pkg`\n- `garage_0.5.2_darwin_arm64.pkg`\n\nVerify the package against the signed checksum manifest before installation. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.2/docs/release-verification.md#macos-installer-packages) documents installation, switching methods, and the package-owned uninstall procedure.\n\n## Provenance\n\n- **Release tag:** `v0.5.2`\n- **Tagged commit:** [`1e93bc7a678e6020149a4746c7eb8229989809f1`](https://github.com/bdonaldharris/builder-garage/commit/1e93bc7a678e6020149a4746c7eb8229989809f1)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `1e93bc7a678e6020149a4746c7eb8229989809f1` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `1e93bc7`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.5.2`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.2/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.5.2_checksums.txt \\\n  --bundle garage_0.5.2_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.5.2 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.5.1",
+      "title": "garage v0.5.1",
+      "published_at": "2026-11-22T00:43:48Z",
+      "prerelease": false,
+      "revision": "3b1bb3ed8dca1782b5f0c2d5a8758fc9dd9e0b0b",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.5.1",
+      "changes": {
+        "since": "v0.4.0",
+        "unpublished": [
+          "v0.5.0"
+        ],
+        "pull_requests": [
+          {
+            "number": 166,
+            "title": "fix: wait for npm platform packages before launcher"
+          },
+          {
+            "number": 168,
+            "title": "docs: correct release-member issue closure procedure"
+          },
+          {
+            "number": 169,
+            "title": "Add macOS pkg release packaging"
+          },
+          {
+            "number": 170,
+            "title": "feat(skills): add Cursor support"
+          },
+          {
+            "number": 171,
+            "title": "feat: add read-only local web view"
+          },
+          {
+            "number": 172,
+            "title": "fix: accept local browser origin"
+          },
+          {
+            "number": 173,
+            "title": "feat: structure recorded activity view"
+          },
+          {
+            "number": 174,
+            "title": "feat: refine local dashboard activity"
+          },
+          {
+            "number": 177,
+            "title": "docs: permit agent-executed release-candidate cuts after explicit authorization"
+          },
+          {
+            "number": 180,
+            "title": "fix: check only GoReleaser-built files in the snapshot dist check"
+          },
+          {
+            "number": 183,
+            "title": "fix: look up the macOS installer identity with a supported policy"
+          }
+        ]
+      },
+      "notes_sha256": "fe291576c36d30026a3e43713966b65979c3c70049541951bbf59de89a451d40",
+      "notes": "`garage` v0.5.1 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are signed with the Developer ID Application identity `Developer ID Application: BRIAN DONALD HARRIS (38397A2FG6)`, with the hardened runtime and a secure timestamp, and notarized by Apple. A bare executable cannot be stapled, so Gatekeeper confirms the notarization with Apple when it checks a quarantined copy. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.1/docs/release-verification.md#macos-signature-and-notarization) shows how to check the signature.\n- **Windows:** the executables are not yet Authenticode-signed ([#122](https://github.com/bdonaldharris/builder-garage/issues/122)). You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. The macOS signature adds Apple's publisher trust; on Windows, nothing replaces your operating system's publisher trust yet.\n\nDownload, verify, and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.1/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.5.1-1.aarch64.rpm`\n- `garage-0.5.1-1.x86_64.rpm`\n- `garage_0.5.1_linux_amd64.deb`\n- `garage_0.5.1_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.1/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.5.1_linux_amd64.deb` or `sudo dnf install ./garage-0.5.1-1.x86_64.rpm`.\n\n## macOS installer packages\n\nThe architecture-specific flat installers are signed with the Developer ID Installer identity for Team ID `38397A2FG6`, notarized by Apple, and stapled. They install only Builder Garage's versioned package payload under `/usr/local/lib/buildergarage/` and the controlled `/usr/local/bin/garage` symlink. They refuse to overwrite a command owned by another installation method.\n\n- `garage_0.5.1_darwin_amd64.pkg`\n- `garage_0.5.1_darwin_arm64.pkg`\n\nVerify the package against the signed checksum manifest before installation. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.1/docs/release-verification.md#macos-installer-packages) documents installation, switching methods, and the package-owned uninstall procedure.\n\n## Provenance\n\n- **Release tag:** `v0.5.1`\n- **Tagged commit:** [`3b1bb3ed8dca1782b5f0c2d5a8758fc9dd9e0b0b`](https://github.com/bdonaldharris/builder-garage/commit/3b1bb3ed8dca1782b5f0c2d5a8758fc9dd9e0b0b)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `3b1bb3ed8dca1782b5f0c2d5a8758fc9dd9e0b0b` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `3b1bb3e`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.5.1`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.5.1/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.5.1_checksums.txt \\\n  --bundle garage_0.5.1_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.5.1 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.4.0",
+      "title": "garage v0.4.0",
+      "published_at": "2026-11-20T03:01:28Z",
+      "prerelease": false,
+      "revision": "f0783592059a739c3dd86a42c3432815eed2fea9",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.4.0",
+      "changes": {
+        "since": "v0.3.0",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 147,
+            "title": "feat: cut over to staging as the integration branch, with release candidates and release issues"
+          },
+          {
+            "number": 150,
+            "title": "fix: restore checkBranchName's doc comment onto checkBranchName"
+          },
+          {
+            "number": 151,
+            "title": "feat: add project-spec-workflow for project-level specs"
+          },
+          {
+            "number": 154,
+            "title": "feat: sign and notarize macOS release executables (#122, phase 1)"
+          },
+          {
+            "number": 155,
+            "title": "fix: drop trailing punctuation from probed harness versions (#152)"
+          },
+          {
+            "number": 156,
+            "title": "feat: add prompt-authoring-workflow for authoring agent prompts (#142)"
+          },
+          {
+            "number": 160,
+            "title": "feat: publish garage to npm as @buildergarage/garage (#158)"
+          }
+        ]
+      },
+      "notes_sha256": "f1860cbeb5a1923cafbb0a28f4e22b261fb15d8b16eb73b683f84996bc983b1e",
+      "notes": "`garage` v0.4.0 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are signed with the Developer ID Application identity `Developer ID Application: BRIAN DONALD HARRIS (38397A2FG6)`, with the hardened runtime and a secure timestamp, and notarized by Apple. A bare executable cannot be stapled, so Gatekeeper confirms the notarization with Apple when it checks a quarantined copy. [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.4.0/docs/release-verification.md#macos-signature-and-notarization) shows how to check the signature.\n- **Windows:** the executables are not yet Authenticode-signed ([#122](https://github.com/bdonaldharris/builder-garage/issues/122)). You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. The macOS signature adds Apple's publisher trust; on Windows, nothing replaces your operating system's publisher trust yet.\n\nDownload, verify, and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.4.0/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.4.0-1.aarch64.rpm`\n- `garage-0.4.0-1.x86_64.rpm`\n- `garage_0.4.0_linux_amd64.deb`\n- `garage_0.4.0_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.4.0/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.4.0_linux_amd64.deb` or `sudo dnf install ./garage-0.4.0-1.x86_64.rpm`.\n\n## Provenance\n\n- **Release tag:** `v0.4.0`\n- **Tagged commit:** [`f0783592059a739c3dd86a42c3432815eed2fea9`](https://github.com/bdonaldharris/builder-garage/commit/f0783592059a739c3dd86a42c3432815eed2fea9)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `f0783592059a739c3dd86a42c3432815eed2fea9` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `f078359`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.4.0`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.4.0/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.4.0_checksums.txt \\\n  --bundle garage_0.4.0_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.4.0 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.3.0",
+      "title": "garage v0.3.0",
+      "published_at": "2026-11-19T04:55:14Z",
+      "prerelease": false,
+      "revision": "ce2e3008b5d4a133210c853ebfedb47cf059cb3b",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.3.0",
+      "changes": {
+        "since": "v0.2.4",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 144,
+            "title": "feat: release guard refuses version tags whose commit is not on main"
+          },
+          {
+            "number": 145,
+            "title": "feat: optional release branch for hotfix-designated issues"
+          },
+          {
+            "number": 146,
+            "title": "feat: garage status reads governing issues and classifies pull requests off the default branch"
+          }
+        ]
+      },
+      "notes_sha256": "ce610a6595c63c84a77b18027b58aba8f838ae42162531c2437c76c96e5363fb",
+      "notes": "`garage` v0.3.0 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are not yet Developer ID signed and notarized. You may encounter Gatekeeper restrictions.\n- **Windows:** the executables are not yet Authenticode-signed. You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. They do not replace your operating system's publisher trust.\n\nPlatform signing is tracked in [#122](https://github.com/bdonaldharris/builder-garage/issues/122). Until then, download and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.3.0/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.3.0-1.aarch64.rpm`\n- `garage-0.3.0-1.x86_64.rpm`\n- `garage_0.3.0_linux_amd64.deb`\n- `garage_0.3.0_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.3.0/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.3.0_linux_amd64.deb` or `sudo dnf install ./garage-0.3.0-1.x86_64.rpm`.\n\n## Provenance\n\n- **Release tag:** `v0.3.0`\n- **Tagged commit:** [`ce2e3008b5d4a133210c853ebfedb47cf059cb3b`](https://github.com/bdonaldharris/builder-garage/commit/ce2e3008b5d4a133210c853ebfedb47cf059cb3b)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `ce2e3008b5d4a133210c853ebfedb47cf059cb3b` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `ce2e300`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.3.0`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.3.0/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.3.0_checksums.txt \\\n  --bundle garage_0.3.0_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.3.0 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.2.4",
+      "title": "garage v0.2.4",
+      "published_at": "2026-11-18T19:06:03Z",
+      "prerelease": false,
+      "revision": "6f53bc2cf751136b5011ffe9430904a83fc27c09",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.2.4",
+      "changes": {
+        "since": "v0.2.3",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 143,
+            "title": "feat: garage history reads local workflow history (#136)"
+          }
+        ]
+      },
+      "notes_sha256": "865954ae140137555118b197e6c7c355782132ef78a1e9d28d31353a63dbf712",
+      "notes": "`garage` v0.2.4 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are not yet Developer ID signed and notarized. You may encounter Gatekeeper restrictions.\n- **Windows:** the executables are not yet Authenticode-signed. You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. They do not replace your operating system's publisher trust.\n\nPlatform signing is tracked in [#122](https://github.com/bdonaldharris/builder-garage/issues/122). Until then, download and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.4/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.2.4-1.aarch64.rpm`\n- `garage-0.2.4-1.x86_64.rpm`\n- `garage_0.2.4_linux_amd64.deb`\n- `garage_0.2.4_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.4/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.2.4_linux_amd64.deb` or `sudo dnf install ./garage-0.2.4-1.x86_64.rpm`.\n\n## Provenance\n\n- **Release tag:** `v0.2.4`\n- **Tagged commit:** [`6f53bc2cf751136b5011ffe9430904a83fc27c09`](https://github.com/bdonaldharris/builder-garage/commit/6f53bc2cf751136b5011ffe9430904a83fc27c09)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `6f53bc2cf751136b5011ffe9430904a83fc27c09` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `6f53bc2`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.2.4`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.4/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.2.4_checksums.txt \\\n  --bundle garage_0.2.4_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.2.4 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.2.3",
+      "title": "garage v0.2.3",
+      "published_at": "2026-11-18T05:48:11Z",
+      "prerelease": false,
+      "revision": "5161850cb4e05ffa3e6d4bdfb8cedd3c623e71fb",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.2.3",
+      "changes": {
+        "since": "v0.2.2",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 133,
+            "title": "docs: say releases are published, and fix the release-inventory link"
+          },
+          {
+            "number": 134,
+            "title": "docs: note install.sh's release install in the README limitations"
+          },
+          {
+            "number": 135,
+            "title": "feat: garage update check reports the latest release (#125 phase 3)"
+          }
+        ]
+      },
+      "notes_sha256": "c4c7e6d005ee29fcaa2c4189d337fa6f8c12d5eaae1ecfeb46d3aa5fe13cb884",
+      "notes": "`garage` v0.2.3 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are not yet Developer ID signed and notarized. You may encounter Gatekeeper restrictions.\n- **Windows:** the executables are not yet Authenticode-signed. You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. They do not replace your operating system's publisher trust.\n\nPlatform signing is tracked in [#122](https://github.com/bdonaldharris/builder-garage/issues/122). Until then, download and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.3/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.2.3-1.aarch64.rpm`\n- `garage-0.2.3-1.x86_64.rpm`\n- `garage_0.2.3_linux_amd64.deb`\n- `garage_0.2.3_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.3/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.2.3_linux_amd64.deb` or `sudo dnf install ./garage-0.2.3-1.x86_64.rpm`.\n\n## Provenance\n\n- **Release tag:** `v0.2.3`\n- **Tagged commit:** [`5161850cb4e05ffa3e6d4bdfb8cedd3c623e71fb`](https://github.com/bdonaldharris/builder-garage/commit/5161850cb4e05ffa3e6d4bdfb8cedd3c623e71fb)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `5161850cb4e05ffa3e6d4bdfb8cedd3c623e71fb` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `5161850`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.2.3`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.3/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.2.3_checksums.txt \\\n  --bundle garage_0.2.3_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.2.3 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.2.2",
+      "title": "garage v0.2.2",
+      "published_at": "2026-11-18T03:58:32Z",
+      "prerelease": false,
+      "revision": "84e2ead5924cd8c64ac7a4ebe45ef599829d3e54",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.2.2",
+      "changes": {
+        "since": "v0.2.1",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 132,
+            "title": "feat: install.sh installs a verified published release (#125 phase 1)"
+          }
+        ]
+      },
+      "notes_sha256": "3830d30de1179d54982259b8cb714882281974d4f9eda449f1ad27b0f35fd682",
+      "notes": "`garage` v0.2.2 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are not yet Developer ID signed and notarized. You may encounter Gatekeeper restrictions.\n- **Windows:** the executables are not yet Authenticode-signed. You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. They do not replace your operating system's publisher trust.\n\nPlatform signing is tracked in [#122](https://github.com/bdonaldharris/builder-garage/issues/122). Until then, download and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.2/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.2.2-1.aarch64.rpm`\n- `garage-0.2.2-1.x86_64.rpm`\n- `garage_0.2.2_linux_amd64.deb`\n- `garage_0.2.2_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.2/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.2.2_linux_amd64.deb` or `sudo dnf install ./garage-0.2.2-1.x86_64.rpm`.\n\n## Provenance\n\n- **Release tag:** `v0.2.2`\n- **Tagged commit:** [`84e2ead5924cd8c64ac7a4ebe45ef599829d3e54`](https://github.com/bdonaldharris/builder-garage/commit/84e2ead5924cd8c64ac7a4ebe45ef599829d3e54)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `84e2ead5924cd8c64ac7a4ebe45ef599829d3e54` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `84e2ead`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.2.2`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.2/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.2.2_checksums.txt \\\n  --bundle garage_0.2.2_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.2.2 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.2.1",
+      "title": "garage v0.2.1",
+      "published_at": "2026-11-18T01:34:00Z",
+      "prerelease": false,
+      "revision": "62987d04fad47b5aa5190bdb4de8f0b6df97ff31",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.2.1",
+      "changes": {
+        "since": "v0.2.0",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 129,
+            "title": "feat: Homebrew cask for Linux, published to the tap after release"
+          },
+          {
+            "number": 130,
+            "title": "docs: use the fully qualified Homebrew cask name"
+          }
+        ]
+      },
+      "notes_sha256": "b8b69e1fcfcfbd42b6af1379ac11d5ffa553ce084b7de0fad56043ce9942f1d7",
+      "notes": "`garage` v0.2.1 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are not yet Developer ID signed and notarized. You may encounter Gatekeeper restrictions.\n- **Windows:** the executables are not yet Authenticode-signed. You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. They do not replace your operating system's publisher trust.\n\nPlatform signing is tracked in [#122](https://github.com/bdonaldharris/builder-garage/issues/122). Until then, download and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.1/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.2.1-1.aarch64.rpm`\n- `garage-0.2.1-1.x86_64.rpm`\n- `garage_0.2.1_linux_amd64.deb`\n- `garage_0.2.1_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.1/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.2.1_linux_amd64.deb` or `sudo dnf install ./garage-0.2.1-1.x86_64.rpm`.\n\n## Provenance\n\n- **Release tag:** `v0.2.1`\n- **Tagged commit:** [`62987d04fad47b5aa5190bdb4de8f0b6df97ff31`](https://github.com/bdonaldharris/builder-garage/commit/62987d04fad47b5aa5190bdb4de8f0b6df97ff31)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `62987d04fad47b5aa5190bdb4de8f0b6df97ff31` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `62987d0`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.2.1`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.1/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.2.1_checksums.txt \\\n  --bundle garage_0.2.1_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.2.1 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.2.0",
+      "title": "garage v0.2.0",
+      "published_at": "2026-11-17T19:02:52Z",
+      "prerelease": false,
+      "revision": "c8ce6152ea1312907441b447a62bf147b20397ff",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.2.0",
+      "changes": {
+        "since": "v0.1.1",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 128,
+            "title": "feat: Linux .deb and .rpm packages with a versioned release inventory"
+          }
+        ]
+      },
+      "notes_sha256": "b45e961a54dc869ec3d212d52c123dda9e5dc9c36c586d99a43dca62e72e5a43",
+      "notes": "`garage` v0.2.0 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are not yet Developer ID signed and notarized. You may encounter Gatekeeper restrictions.\n- **Windows:** the executables are not yet Authenticode-signed. You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. They do not replace your operating system's publisher trust.\n\nPlatform signing is tracked in [#122](https://github.com/bdonaldharris/builder-garage/issues/122). Until then, download and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.0/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Linux packages\n\n`.deb` and `.rpm` packages install `/usr/bin/garage` and its license file, and nothing else. `apt`, `dpkg`, `dnf`, and `rpm` own upgrades and removal. No package touches your project configuration, installed skills, or local history.\n\n- `garage-0.2.0-1.aarch64.rpm`\n- `garage-0.2.0-1.x86_64.rpm`\n- `garage_0.2.0_linux_amd64.deb`\n- `garage_0.2.0_linux_arm64.deb`\n\nThe packages carry no PGP signature. Verify the one you download against the signed checksum manifest before installing it, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.0/docs/release-verification.md#linux-packages) shows. Then install it from the file, for example `sudo apt install ./garage_0.2.0_linux_amd64.deb` or `sudo dnf install ./garage-0.2.0-1.x86_64.rpm`.\n\n## Provenance\n\n- **Release tag:** `v0.2.0`\n- **Tagged commit:** [`c8ce6152ea1312907441b447a62bf147b20397ff`](https://github.com/bdonaldharris/builder-garage/commit/c8ce6152ea1312907441b447a62bf147b20397ff)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `c8ce6152ea1312907441b447a62bf147b20397ff` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `c8ce615`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.2.0`, and every archive and package has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.2.0/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.2.0_checksums.txt \\\n  --bundle garage_0.2.0_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.2.0 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    },
+    {
+      "version": "v0.1.1",
+      "title": "garage v0.1.1",
+      "published_at": "2026-11-17T14:42:22Z",
+      "prerelease": false,
+      "revision": "7c062921a2f2c380da1031fad1e60cfe06a4c944",
+      "url": "https://github.com/bdonaldharris/builder-garage/releases/tag/v0.1.1",
+      "changes": {
+        "since": "v0.1.0",
+        "unpublished": [],
+        "pull_requests": [
+          {
+            "number": 119,
+            "title": "chore: ignore macOS .DS_Store files"
+          },
+          {
+            "number": 126,
+            "title": "feat: release foundation with signed, attested archives"
+          },
+          {
+            "number": 127,
+            "title": "feat: publish archives before platform signing, with disclosure"
+          }
+        ]
+      },
+      "notes_sha256": "681e020937c79424e617bdc6fe7a8c661d6834d1fcdf919ec546a5017ced2b2f",
+      "notes": "`garage` v0.1.1 for macOS, Linux, and Windows, on amd64 and arm64.\n\n## Platform trust\n\n- **macOS:** the executables are not yet Developer ID signed and notarized. You may encounter Gatekeeper restrictions.\n- **Windows:** the executables are not yet Authenticode-signed. You may encounter SmartScreen warnings.\n- **What verification proves:** the signed checksum manifest and the provenance attestations below establish this release's integrity and origin. They do not replace your operating system's publisher trust.\n\nPlatform signing is tracked in [#122](https://github.com/bdonaldharris/builder-garage/issues/122). Until then, download and extract from a terminal, as [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.1.1/docs/release-verification.md) shows: `gh release download` or `curl`, verify, then `tar` on macOS and Linux, or `Expand-Archive` on Windows.\n\n## Provenance\n\n- **Release tag:** `v0.1.1`\n- **Tagged commit:** [`7c062921a2f2c380da1031fad1e60cfe06a4c944`](https://github.com/bdonaldharris/builder-garage/commit/7c062921a2f2c380da1031fad1e60cfe06a4c944)\n- **Embedded skills and manuals:** every executable embeds the canonical skills and manuals from the tagged commit. `garage skills install` installs them with `7c062921a2f2c380da1031fad1e60cfe06a4c944` as their revision. No separate skills download is published.\n- **buildergarage.app:** the site offers individual skills and manuals from a pinned source revision, shown on each artifact as \"Source revision\". When that revision is `7c06292`, the site's artifacts are the same bytes this release embeds. Otherwise they come from another revision.\n\n## Verify before you run it\n\nThe checksum manifest is signed with keyless Sigstore/cosign by this repository's release workflow at `v0.1.1`, and every archive has a GitHub artifact attestation. Verify them as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/v0.1.1/docs/release-verification.md):\n\n```sh\ncosign verify-blob garage_0.1.1_checksums.txt \\\n  --bundle garage_0.1.1_checksums.txt.sigstore.json \\\n  --certificate-identity https://github.com/bdonaldharris/builder-garage/.github/workflows/release.yml@refs/tags/v0.1.1 \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com\n```"
+    }
+  ]
+}
