@@ -22,20 +22,33 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      # Runs before the manifest: if a release is published in between, the Shop Log says it is one behind.
+      # If this fails, the last good snapshot stays, the manifest still updates, and the last step fails the run.
+      - name: Refresh release history
+        id: history
+        continue-on-error: true
+        run: node scripts/update-history.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: node scripts/update-release.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Validate and publish update
         run: |
-          if git diff --quiet -- release.json; then
-            echo "Release manifest is already current."
+          if git diff --quiet -- release.json release-history.json; then
+            echo "Release data is already current."
             exit 0
           fi
           npm run check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add release.json
+          git add release.json release-history.json
           git add -u -- dist
           git diff --cached --check
-          git commit -m "Update CLI release manifest"
+          git commit -m "Update CLI release data"
           git push origin HEAD:main
+      - name: Report a failed history refresh
+        if: steps.history.outcome == 'failure'
+        run: |
+          echo "::error::The Shop Log was not refreshed. See the Refresh release history step."
+          exit 1

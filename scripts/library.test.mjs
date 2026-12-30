@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 
 function library(params) {
   const rows = ['cli', 'skills', 'manuals'].map(value => ({
-    dataset: { type: value, role: value === 'skills' ? 'planner' : '' }, textContent: value, hidden: false
+    dataset: { type: value, role: value === 'skills' ? 'planner' : '', setup: value === 'skills' ? 'own' : '', search: value === 'skills' ? 'plan requirements' : '' }, textContent: value, hidden: false
   }));
   const tabs = ['all', 'cli', 'skills', 'manuals'].map(value => ({
     dataset: { type: value }, classList: { toggle(name, active) { this.active = active; } },
@@ -14,7 +14,7 @@ function library(params) {
   }));
   const search = { value: '', addEventListener() {} };
   const count = {}, empty = {};
-  const filters = [{ value: 'planner', addEventListener() {} }];
+  const filters = [{ value: 'planner', addEventListener() {} }, { name: 'setup', value: 'own', addEventListener() {} }];
   const button = { addEventListener() {} };
   const document = {
     querySelector(selector) {
@@ -48,4 +48,12 @@ test('a saved Technician role filter restores matching resources', () => {
   const { rows, filters } = library('?role=planner');
   assert.equal(filters[0].checked, true);
   assert.deepEqual(rows.filter(row => !row.hidden).map(row => row.dataset.type), ['skills']);
+});
+
+test('a saved setup filter and everyday search words restore matching resources', () => {
+  for (const params of ['?setup=own', '?q=requirements', '?q=plan+requirements']) {
+    const { rows } = library(params);
+    assert.deepEqual(rows.filter(row => !row.hidden).map(row => row.dataset.type), ['skills'], params);
+  }
+  assert.ok(library('?q=nothing-like-this').rows.every(row => row.hidden));
 });
