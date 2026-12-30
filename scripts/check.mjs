@@ -70,6 +70,8 @@ for (const [path, html] of pages) {
 }
 
 const home = readFileSync(resolve(dist, 'index.html'), 'utf8');
+assert.match(home, /<video\b[^>]*\bcontrols\b[^>]*>[\s\S]*?<source src="assets\/builder-garage-full\.mp4" type="video\/mp4">[\s\S]*?<\/video>/, 'Homepage provides video playback controls');
+assert.ok(existsSync(resolve(dist, 'assets/builder-garage-full.mp4')), 'Homepage video is included in build output');
 assert.doesNotMatch(home, /\bfoundation stage\b/i, 'Homepage omits the Foundation stage badge');
 const homeResources = home.match(/<ul class="resources">[\s\S]*?<\/ul>/)?.[0];
 assert.ok(home.includes('<h2>Resources</h2>') && homeResources, 'Homepage has a Resources section');

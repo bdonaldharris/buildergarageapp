@@ -109,6 +109,15 @@ write('', layout({
         </div>
       </div>
     </section>
+    <section class="video-section section" aria-labelledby="video-title">
+      <div class="container">
+        <h2 id="video-title">Meet Builder Garage.</h2>
+        <video controls preload="none" width="1920" height="1080" aria-labelledby="video-title">
+          <source src="assets/builder-garage-full.mp4" type="video/mp4">
+          Your browser does not support video playback. <a href="assets/builder-garage-full.mp4">Download the video.</a>
+        </video>
+      </div>
+    </section>
     <section class="workflow-section section" aria-labelledby="workflow-title">
       <div class="container">
         <h2 id="workflow-title">Engineering stays in the loop.</h2>
