@@ -1,16 +1,116 @@
 (() => {
-  const menu = document.querySelector('.menu');
-  const nav = document.querySelector('header nav');
-  if (menu && nav) {
-    menu.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menu.setAttribute('aria-expanded', open);
-      menu.textContent = open ? 'Close' : 'Menu';
-      document.body.style.overflow = open ? 'hidden' : '';
+  const head = document.querySelector('.site-head');
+  if (head) {
+    const sheet = head.querySelector('.nav-sheet');
+    const closeSheet = () => { sheet.open = false; };
+    // The menu is a <details>, so it opens without this. Here the page behind it steps aside.
+    sheet.addEventListener('toggle', () => {
+      document.querySelectorAll('.skip, main, footer').forEach(part => { part.inert = sheet.open; });
     });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && nav.classList.contains('open')) menu.click();
+    sheet.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !sheet.open) return;
+      closeSheet();
+      sheet.querySelector('summary').focus();
     });
+    sheet.addEventListener('click', event => { if (event.target.closest('a:not([target])')) closeSheet(); });
+    matchMedia('(min-width: 1024px)').addEventListener('change', closeSheet);
+
+    // Escape takes the sign away until the next label is considered.
+    const bar = head.querySelector('.nav-bar');
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') bar.classList.add('quiet'); });
+    ['pointerover', 'focusin'].forEach(type => bar.addEventListener(type, event => { if (event.target.closest('a')) bar.classList.remove('quiet'); }));
+
+    const finder = head.querySelector('.finder');
+    if (finder.showModal) {
+      const input = finder.querySelector('input');
+      const list = finder.querySelector('ul');
+      const status = finder.querySelector('p');
+      const words = value => (value || '').toLowerCase().split(/[\s-]+/).filter(Boolean);
+      let index;
+      let results = [];
+      let picked = 0;
+      // Every word must match something. Names count most, then other names, then descriptions.
+      const score = (item, terms) => terms.reduce((total, term) => {
+        if (total < 0) return total;
+        const names = [...words(item.title), ...words(item.note)];
+        const points = item.title.toLowerCase() === term ? 9 : words(item.title).some(word => word.startsWith(term)) ? 5
+          : names.some(word => word.startsWith(term)) ? 4 : words(item.keys).some(word => word.startsWith(term)) ? 3
+          : `${item.title} ${item.note} ${item.about || ''}`.toLowerCase().includes(term) ? 1 : -1;
+        return points < 0 ? -1 : total + points;
+      }, 0);
+      const pick = next => {
+        picked = next;
+        [...list.children].forEach((row, i) => row.setAttribute('aria-selected', i === picked));
+        const row = list.children[picked];
+        if (!row) return input.removeAttribute('aria-activedescendant');
+        input.setAttribute('aria-activedescendant', row.id);
+        row.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      };
+      const visit = i => {
+        if (!results[i]) return;
+        finder.close();
+        location.href = `${head.dataset.root}${results[i].url}`;
+      };
+      const draw = () => {
+        const terms = words(input.value);
+        results = !index ? [] : !terms.length ? index.slice(0, 7)
+          : index.map(item => [score(item, terms), item]).filter(([points]) => points > 0).sort((a, b) => b[0] - a[0]).slice(0, 12).map(([, item]) => item);
+        list.replaceChildren(...results.map((item, i) => {
+          const row = document.createElement('li');
+          const title = document.createElement('b');
+          const note = document.createElement('span');
+          row.id = `found-${i}`;
+          row.setAttribute('role', 'option');
+          title.textContent = item.title;
+          note.textContent = item.note;
+          row.append(title, note);
+          row.addEventListener('pointermove', () => { if (picked !== i) pick(i); });
+          row.addEventListener('click', () => visit(i));
+          return row;
+        }));
+        status.textContent = index && !results.length ? `Nothing matches “${input.value.trim()}”. Try a skill, a language, or a version.` : '';
+        pick(0);
+      };
+      const openFinder = async () => {
+        if (finder.open) return;
+        closeSheet();
+        finder.showModal();
+        input.value = '';
+        draw();
+        input.focus();
+        if (index) return;
+        try {
+          const response = await fetch(`${head.dataset.root}find.json`);
+          if (!response.ok) throw new Error(response.status);
+          index = await response.json();
+          draw();
+        } catch {
+          status.textContent = 'Find didn’t load. Close this and use the menu, or try again.';
+        }
+      };
+      head.querySelectorAll('.find').forEach(button => {
+        button.hidden = false;
+        button.addEventListener('click', openFinder);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key.toLowerCase() !== 'k' || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        openFinder();
+      });
+      input.addEventListener('input', draw);
+      input.addEventListener('keydown', event => {
+        const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+        if (step && results.length) {
+          event.preventDefault();
+          pick((picked + step + results.length) % results.length);
+        }
+        if (event.key === 'Enter' && !event.isComposing) {
+          event.preventDefault();
+          visit(picked);
+        }
+      });
+      finder.addEventListener('click', event => { if (event.target === finder) finder.close(); });
+    }
   }
 
   document.querySelectorAll('.copy').forEach(button => button.addEventListener('click', async () => {
