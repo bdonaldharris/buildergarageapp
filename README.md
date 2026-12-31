@@ -49,6 +49,12 @@ The scheduled workflow refreshes this snapshot daily, so new releases and edited
 
 `rss.xml` has one item per release from v0.9.0 on (the newest 20), each linked to its Shop Log page, plus the website source item. An item's `guid` is its page address and must not change, or readers will show it again.
 
+## Navigation
+
+The header keeps plain section names. A sign with the section's phrase hangs under the current one, and lowers under any other on hover or keyboard focus. Page headings need about 45 pixels of clear space under the header for it. Below 1024 pixels the header becomes a full-screen directory, a `<details>` element that also works without JavaScript. Labels and phrases live in one list, `places`, in `scripts/build.mjs`.
+
+Find (Command-K or Control-K) searches `find.json`, which the build generates from the same skills, manuals, guides, and releases as the pages. The browser requests it only when Find opens, and it is the site's only runtime request. New skills, manuals, guides, and releases appear in it automatically.
+
 ## Site design
 
 Edit `site.css` for the sectioned stylesheet, `site.js` for interactions, and `scripts/build.mjs` for page markup, then rebuild. Treat `dist/` as generated output.

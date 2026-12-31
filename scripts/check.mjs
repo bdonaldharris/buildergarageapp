@@ -81,7 +81,7 @@ assert.equal([...home.matchAll(/<video\b/g)].length, 1, 'Homepage has one video'
 assert.ok(!home.includes('npm install'), 'Installation lives on Getting Started, not the homepage');
 assert.doesNotMatch(home, /\bfoundation stage\b/i, 'Homepage omits the Foundation stage badge');
 const homeResources = home.match(/<ul class="resources">[\s\S]*?<\/ul>/)?.[0];
-assert.ok(home.includes('<h2>Resources</h2>') && homeResources, 'Homepage has a Resources section');
+assert.ok(home.includes('<h2>Open the parts bin.</h2>') && homeResources, 'Homepage has a parts bin section');
 for (const [type, name] of [['cli', 'CLI'], ['skills', 'Skills'], ['manuals', 'Manuals']]) {
   assert.ok(homeResources.includes(`href="library/?type=${type}"`) && homeResources.includes(`>${name}</span>`), `Homepage links to ${name} category`);
 }
@@ -140,8 +140,22 @@ for (const [, tag, date] of feedReleases) {
   assert.ok(item && Date.parse(date) === Math.floor(Date.parse(item.published_at) / 1000) * 1000, `RSS release matches its published record: ${tag}`);
 }
 assert.ok(!feedReleases.some(([, tag]) => tag === 'v0.8.1'), 'RSS does not send older releases to subscribers');
-assert.ok(!readFileSync(resolve(dist, 'site.js'), 'utf8').includes('fetch('), 'The site makes no runtime requests for release data');
-for (const [path, html] of pages) assert.ok(/<a [^>]*href="[^"]*updates\/">Shop Log<\/a>/.test(html), `Primary navigation links to the Shop Log: ${path}`);
+const script = readFileSync(resolve(dist, 'site.js'), 'utf8');
+assert.deepEqual(script.match(/fetch\([^\n]*/g), ['fetch(`${head.dataset.root}find.json`);'], 'The site requests only its own Find index at runtime');
+const findIndex = JSON.parse(readFileSync(resolve(dist, 'find.json'), 'utf8'));
+for (const { title, note, url } of findIndex) assert.ok(title && note && existsSync(resolve(dist, url, 'index.html')), `Find entry leads to a page: ${title}`);
+const findable = new Set(findIndex.map(({ url }) => url));
+assert.equal(findable.size, findIndex.length, 'Find lists each page once');
+assert.equal(new Set(findIndex.map(({ title }) => title)).size, findIndex.length, 'Find entries have distinct names');
+for (const url of [...catalog.artifacts.map(item => `library/${item.type}/${item.name}/`), ...catalog.guides.map(guide => guide.url.slice(1)), ...history.releases.map(item => `updates/${item.version}/`)]) assert.ok(findable.has(url), `Find includes ${url}`);
+for (const [path, html] of pages) {
+  const header = html.match(/<header class="site-head"[\s\S]*?<\/header>/)?.[0] || '';
+  const [bar, directory] = [...header.matchAll(/<nav [\s\S]*?<\/nav>/g)].map(match => match[0]);
+  assert.equal(bar?.match(/<li/g).length, 5, `Header lists every section: ${path}`);
+  assert.equal(directory?.match(/<li/g).length, 6, `Phone directory lists Home and every section: ${path}`);
+  assert.ok((bar.match(/aria-current/g) || []).length <= 1, `At most one section is current: ${path}`);
+}
+for (const [path, html] of pages) assert.ok(/<a [^>]*href="[^"]*updates\/"[^>]*>Shop Log<\/a>/.test(html), `Primary navigation links to the Shop Log: ${path}`);
 const cliDetail = readFileSync(resolve(dist, 'library/cli/garage/index.html'), 'utf8');
 for (const [label, html] of [['Getting Started', gettingStarted], ['CLI detail', cliDetail]]) {
   assert.ok(html.includes('<pre>npm install -g @buildergarage/garage</pre>') && html.includes('Node.js 20 or later'), `Copyable npm install guidance is present on ${label}`);

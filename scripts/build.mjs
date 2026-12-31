@@ -68,7 +68,31 @@ copy(resolve(root, 'site.css'), resolve(out, 'site.css'));
 copy(resolve(root, 'site.js'), resolve(out, 'site.js'));
 for (const skill of skills) { const target = resolve(out, 'downloads', `${skill.name}.zip`); mkdirSync(dirname(target), { recursive: true }); execFileSync('zip', ['-qr', target, skill.name], { cwd: resolve(source, 'skills') }); }
 for (const manual of manuals) copy(resolve(source, manual.path), resolve(out, 'downloads', `${manual.name}.md`));
-function nav(current, depth = '') { const links = [['How It Works','how-it-works/'],['Get Started','get-started/'],['Library','library/'],['Learn','learn/'],['Shop Log','updates/']]; return `<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/"><img src="${depth}assets/logo.png" alt="Builder Garage"></a><button class="menu" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button><nav id="site-nav" aria-label="Primary">${links.map(([l,u])=>`<a ${current===u?'aria-current="page"':''} href="${depth}${u}">${l}</a>`).join('')}<a class="github" href="${repo}" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub ↗</a></nav></header>`; }
+/* Navigation. Labels name the page; phrases are the signs over each section and the lines in the phone directory. */
+const places = [
+  { label: 'How It Works', url: 'how-it-works/', phrase: 'Tour the workshop' },
+  { label: 'Get Started', url: 'get-started/', phrase: 'Set up your garage' },
+  { label: 'Library', url: 'library/', phrase: 'Find your parts', inside: `${skills.length} skills, ${manuals.length} manuals` },
+  { label: 'Learn', url: 'learn/', phrase: 'Learn the craft', inside: `${guideFiles.length} guides` },
+  { label: 'Shop Log', url: 'updates/', phrase: 'See what changed', inside: `Latest: ${releaseVersion}` }
+];
+const findIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
+function nav(current, depth = '') {
+  const home = { label: 'Home', url: '', phrase: 'Welcome to the Garage' };
+  const active = place => place === home ? depth === '' : place.url === current;
+  // "page" marks the page itself, "true" the section a deeper page belongs to.
+  const here = place => active(place) ? ` aria-current="${depth.split('../').length > 2 ? 'true' : 'page'}"` : '';
+  const to = place => place === home ? '/' : `${depth}${place.url}`;
+  const section = places.find(active);
+  const github = `<a class="github" href="${repo}" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub ↗</a>`;
+  const bar = places.map((place, index) => `<li${active(place) ? ' class="here"' : ''}><a${here(place)} href="${to(place)}" aria-describedby="sign-${index + 1}">${place.label}</a><span class="sign" id="sign-${index + 1}">${place.phrase}</span></li>`).join('');
+  const directory = [home, ...places].map(place => `<li><a${here(place)} href="${to(place)}"><b>${place.label}</b><span>${place.phrase}</span>${active(place) ? '<i>You’re here</i>' : place.inside ? `<i>${place.inside}</i>` : ''}</a></li>`).join('');
+  return `<a class="skip" href="#main">Skip to content</a><header class="site-head" data-root="${depth || '/'}"><a class="brand" href="/"><img src="${depth}assets/logo.png" alt="Builder Garage"></a>
+<nav class="nav-bar" aria-label="Primary"><ul>${bar}</ul></nav>${section ? `<p class="nav-here">${section.label}</p>` : ''}
+<button type="button" class="find" aria-keyshortcuts="Meta+K Control+K" hidden>${findIcon}Find</button>${github}
+<details class="nav-sheet"><summary><span class="when-closed">Menu</span><span class="when-open">Close</span></summary><div><button type="button" class="find" hidden>${findIcon}Find a skill, manual, or page</button><nav aria-label="Primary"><ul>${directory}</ul></nav>${github}</div></details>
+<dialog class="finder" aria-label="Find a skill, manual, or page"><form method="dialog"><label>${findIcon}<input type="text" role="combobox" aria-expanded="true" aria-controls="found" aria-autocomplete="list" aria-label="Find a skill, manual, or page" placeholder="Try “review” or “Python”" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button>Close</button></form><ul id="found" role="listbox" aria-label="Results"></ul><p role="status"></p></dialog></header>`;
+}
 function footer(depth='') { return `<footer><img src="${depth}assets/logo.png" alt="Builder Garage"><p><a href="${repo}/blob/${sha}/LICENSE">MIT License</a> · © 2026 B Donald Harris<br><a href="${depth}updates/#source">Source details</a></p><nav aria-label="Footer"><a href="${repo}">GitHub</a><a href="${depth}contribute/">Contribute</a><a href="${depth}privacy/">Privacy</a><a href="${repo}/blob/${sha}/CODE_OF_CONDUCT.md">Code of Conduct</a><a href="${repo}/blob/${sha}/SECURITY.md">Security</a><a href="${depth}rss.xml">RSS</a></nav></footer>`; }
 function layout({ title, description, current='', depth='', body }) { return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${depth}assets/workshop.png"><title>${esc(title)} · Builder Garage</title><link rel="icon" type="image/png" href="${depth}assets/favicon.png"><link rel="apple-touch-icon" href="${depth}assets/favicon.png"><link rel="preload" href="${depth}assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${depth}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${depth}assets/fonts/fonts.css"><link rel="stylesheet" href="${depth}site.css"></head><body>${nav(current,depth)}<main id="main">${body}</main>${footer(depth)}<script src="${depth}site.js"></script></body></html>`; }
 const code = (value, title='') => `<div class="code">${title?`<b>${esc(title)}</b>`:''}<button class="copy" aria-label="Copy commands">Copy</button><pre>${esc(value)}</pre><span class="copy-live" aria-live="polite"></span></div>`;
@@ -84,7 +108,7 @@ const resourceIcons = {
   skills: '<path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8l-5 5a2.1 2.1 0 0 0 3 3l5-5a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.7-.7-.7-2.7z"/>',
   manuals: '<path d="M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1m0-14c2-2 5-2 9-1v14c-4-1-7-1-9 1m0-14v14"/>'
 };
-const resourceCard = (type, name) => `<li><a class="resource" href="library/?type=${type}"><span class="resource-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${resourceIcons[type]}</svg></span><span class="resource-name">${name}</span></a></li>`;
+const resourceCard = (type, name, about, stock) => `<li><a class="resource" href="library/?type=${type}"><span class="resource-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${resourceIcons[type]}</svg><span class="resource-name">${name}</span></span><span class="resource-about">${about}</span><span class="resource-stock">${stock}</span></a></li>`;
 const workflow = `<ol class="workflow"><li><b>01</b><h3>Discover</h3><p>Understand the system before changing it.</p></li><li><b>02</b><h3>Assess readiness</h3><p>Resolve material uncertainty deliberately.</p></li><li><b>03</b><h3>Implement</h3><p>Keep work scoped to the evidence.</p></li><li class="inspection"><b>04</b><h3>Inspect</h3><p>Independent review tests the real artifact.</p></li><li><b>05</b><h3>Ship</h3><p>Human authority remains with the maintainer.</p></li></ol>`;
 write('', layout({
   title: 'Build with AI agents. Keep the engineering.',
@@ -108,7 +132,7 @@ write('', layout({
             <source src="assets/builder-garage-full.mp4" type="video/mp4">
             Your browser does not support video playback. <a href="assets/builder-garage-full.mp4">Download the video.</a>
           </video>
-          <button class="video-play" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Watch the film</span><span class="video-time">1:12</span></button>
+          <button class="video-play" type="button" aria-label="Watch the introduction, 1 minute 12 seconds" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Watch</span><span class="video-time">1:12</span></button>
         </div>
       </div>
     </section>
@@ -141,11 +165,15 @@ write('', layout({
         </div>
       </div>
     </section>
-    <section class="tray section">
+    <section class="home-bin">
       <div class="container">
-        <h2>Resources</h2>
-        <ul class="resources">${[['cli', 'CLI'], ['skills', 'Skills'], ['manuals', 'Manuals']].map(([type, name]) => resourceCard(type, name)).join('')}</ul>
-        <a class="button secondary ink" href="library/">View all resources</a>
+        <h2>Open the parts bin.</h2>
+        <ul class="resources">${[
+          ['cli', 'CLI', 'Sets up your project and installs skills and manuals.', `garage ${releaseVersion}`],
+          ['skills', 'Skills', 'How each job gets done, from discovery to shipping.', `${skills.length} skills`],
+          ['manuals', 'Manuals', 'Guidance for the languages and frameworks you build with.', `${manuals.length} manuals`]
+        ].map(part => resourceCard(...part)).join('')}</ul>
+        <a href="library/">Browse the Library →</a>
       </div>
     </section>
     <section class="dark section">
@@ -766,5 +794,18 @@ const feedItems = history.filter(item => compareVersions(item.version, feedStart
 }).join('');
 const rss = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Builder Garage Shop Log</title><link>https://buildergarage.app/updates/</link><description>Builder Garage source updates and engineering decisions.</description>${feedItems}<item><title>Library built from ${shortSha}</title><link>${repo}/commit/${sha}</link><guid>${sha}</guid><description>Static library built from the current pinned Builder Garage source.</description></item></channel></rss>`;
 writeFileSync(resolve(out,'rss.xml'),tidy(rss)); writeFileSync(resolve(out,'_redirects'), '/* /404.html 404\n');
+/* What Find searches. `keys` are other names people use; `about` only breaks a miss. */
+const placeKeys = { 'get-started/': 'install setup', 'updates/': 'changelog release notes updates versions', 'library/': 'parts artifacts' };
+const guideKeys = { configuration: 'settings config.yaml' };
+writeFileSync(resolve(out, 'find.json'), JSON.stringify([
+  { title: 'Home', note: 'Welcome to the Garage', url: '' },
+  ...places.map(place => ({ title: place.label, note: place.phrase, url: place.url, keys: placeKeys[place.url] })),
+  { title: 'Download the CLI', note: releaseVersion, url: 'download/', keys: 'install binary macos linux windows' },
+  { title: 'Garage in Action', note: 'A real change, start to finish', url: 'garage-in-action/', keys: 'example' },
+  { title: 'Contribute', note: 'Help build the framework', url: 'contribute/' },
+  ...artifacts.map(item => ({ title: item.type === 'skills' ? skillJob(item) : manualLabels[item.name] || item.name, note: item.type === 'skills' ? `Skill, ${item.alias}` : item.manual ? 'Manual' : 'Command line', url: item.url.slice(1), keys: `${item.name} ${searchWords[item.name] || ''}`.trim(), about: item.summary })),
+  ...guideFiles.map(([slug, title]) => ({ title, note: 'Guide', url: `learn/${slug}/`, keys: guideKeys[slug] })),
+  ...history.map(item => ({ title: item.version, note: `Released ${longDate(item.published_at)}`, url: `updates/${item.version}/` }))
+]) + '\n');
 writeFileSync(resolve(out, 'source.json'), JSON.stringify({ repo, revision: sha, version, goVersion, artifacts, guides: guideFiles.map(([slug, title, path]) => ({ title, path, url: `/learn/${slug}/` })) }, null, 2) + '\n');
 console.log(`Built ${artifacts.length} artifacts from ${shortSha} (${version}).`);
